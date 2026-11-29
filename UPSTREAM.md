@@ -27,7 +27,7 @@ adaptations, test coverage and known GFM differences are documented in
 [autolink/README.md](autolink/README.md).
 
 Changes after the commonmark-java base revision have been reviewed through
-[3e1f83bde15825f2080999fd8fd353900ffd699b](https://github.com/commonmark/commonmark-java/commit/3e1f83bde15825f2080999fd8fd353900ffd699b).
+[e7ece4067075fa7d39059b5b5e76cb1925437180](https://github.com/commonmark/commonmark-java/commit/e7ece4067075fa7d39059b5b5e76cb1925437180).
 Selected changes are adapted on top of that base; their source commits are
 recorded in Git commit messages. This review checkpoint does not advance the
 pinned test corpora or imply a full release update.
