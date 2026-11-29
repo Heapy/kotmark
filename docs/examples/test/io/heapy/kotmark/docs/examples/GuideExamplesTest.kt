@@ -50,6 +50,22 @@ class GuideExamplesTest {
     }
 
     @Test
+    fun gettingStartedPreservesEmbeddedHtml() {
+        assertEquals("""<p>Hello, <span class="highlight">Kotlin</span>!</p>""" + "\n", htmlWithInlineHtml)
+        val block = "<div>Embedded HTML</div>\n"
+        assertEquals(block, renderMarkdown(block))
+    }
+
+    @Test
+    fun coreRendererCanDisplayHtmlTagsAsText() {
+        val document = parser().parse("Hello, <span>Kotlin</span>!")
+        assertEquals(
+            "<p>Hello, &lt;span&gt;Kotlin&lt;/span&gt;!</p>\n",
+            htmlRenderer { escapeHtml = true }.render(document),
+        )
+    }
+
+    @Test
     fun customBlockParsesAndEscapesContent() {
         assertEquals(
             "<aside class=\"memo\">A quiet thought &amp; a second line\n</aside>\n",

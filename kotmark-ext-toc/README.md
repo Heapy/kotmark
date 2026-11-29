@@ -18,9 +18,9 @@ Output:
 
 ```html
 <ul>
-<li><a href="#guide">Guide</a>
+<li><a rel="nofollow" href="#guide">Guide</a>
 <ul>
-<li><a href="#install">Install</a></li>
+<li><a rel="nofollow" href="#install">Install</a></li>
 </ul>
 </li>
 </ul>

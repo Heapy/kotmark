@@ -36,13 +36,25 @@ class KotlinxHtmlRendererTest {
     }
 
     @Test
+    fun rawPreKeepsItsLineBreaksAcrossMarkdownBlocks() {
+        val source = "<div><pre>first\n\nsecond"
+        assertEquals("<div><pre>first\n<p>second</p>\n", renderer.render(parser.parse(source)))
+        assertEquals("<p>next</p>", renderer.render(parser.parse("next")))
+    }
+
+    @Test
     fun htmlAndUrlDefaultsAreExplicit() {
-        assertEquals("<p>&lt;script&gt;bad()&lt;/script&gt;</p>", renderer.render(parser.parse("<script>bad()</script>")))
-        assertEquals("<p>&lt;b&gt;x&lt;/b&gt;</p>", renderer.render(parser.parse("<b>x</b>")))
-        assertEquals("<p><a rel=\"nofollow\" href=\"\">click</a></p>", renderer.render(parser.parse("[click](javascript:alert)")))
-        val trusted = kotlinxHtmlRenderer { escapeHtml = false; sanitizeUrls = false }
-        assertEquals("<p><b>x</b></p>\n", trusted.render(parser.parse("<b>x</b>")))
-        assertEquals("<p><a href=\"/a&amp;b\" title=\"title\">link</a> <img src=\"img\" alt=\"a b\" title=\"t\"></p>\n",
+        val block = parser.parse("<div>block</div>")
+        val inline = parser.parse("<b>x</b>")
+        assertEquals("<div>block</div>\n", renderer.render(block))
+        assertEquals("<p><b>x</b></p>\n", renderer.render(inline))
+        val escaped = kotlinxHtmlRenderer { escapeHtml = true }
+        assertEquals("<p>&lt;div&gt;block&lt;/div&gt;</p>", escaped.render(block))
+        assertEquals("<p>&lt;b&gt;x&lt;/b&gt;</p>", escaped.render(inline))
+        assertEquals("<p><a rel=\"nofollow\" href=\"\">click</a></p>", renderer.render(parser.parse("[click](custom:page)")))
+        val trusted = kotlinxHtmlRenderer { sanitizeUrls = false }
+        assertEquals("<p><a href=\"custom:page\">click</a></p>", trusted.render(parser.parse("[click](custom:page)")))
+        assertEquals("<p><a href=\"/a&amp;b\" title=\"title\">link</a> <img src=\"img\" alt=\"a b\" title=\"t\"></p>",
             trusted.render(parser.parse("[link](/a&b \"title\") ![*a* `b`](img \"t\")")))
     }
 

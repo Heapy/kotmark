@@ -111,7 +111,7 @@ class SourceSpansTest {
             assertEquals(listOf(span(0, 0, 0, 11)), definition.getSourceSpans())
             assertEquals(listOf(span(1, 0, 12, 14)), find<Paragraph>(document).getSourceSpans())
             assertEquals(
-                "<p>(partial title</p>\n<p><a href=\"/url\">foo</a></p>\n",
+                "<p>(partial title</p>\n<p><a rel=\"nofollow\" href=\"/url\">foo</a></p>\n",
                 htmlRenderer().render(document),
             )
         }

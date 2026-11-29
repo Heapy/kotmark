@@ -43,7 +43,7 @@ class HtmlRendererTest {
             </ol>
             <pre><code class="language-kotlin">val answer = 42
             </code></pre>
-            <p><a href="/url" title="title">link</a> and <img src="/img" alt="image" /></p>
+            <p><a rel="nofollow" href="/url" title="title">link</a> and <img src="/img" alt="image" /></p>
             """.trimIndent() + "\n",
             render(source),
         )
@@ -79,18 +79,14 @@ class HtmlRendererTest {
         val paragraph = Paragraph()
         paragraph.appendChild(Link("&colon;", null))
         assertEquals(
-            """<p><a href="&amp;colon;"></a></p>""" + "\n",
+            """<p><a rel="nofollow" href="&amp;colon;"></a></p>""" + "\n",
             htmlRenderer().render(paragraph),
         )
     }
 
     @Test
-    fun sanitizesUrls() {
-        val renderer =
-            htmlRenderer {
-                sanitizeUrls = true
-                urlSanitizer = DefaultUrlSanitizer()
-            }
+    fun sanitizesUrlsByDefault() {
+        val renderer = htmlRenderer()
 
         assertEquals(
             """<p><a rel="nofollow" href="https://example.com">safe</a></p>""" + "\n",
@@ -107,14 +103,22 @@ class HtmlRendererTest {
     }
 
     @Test
+    fun urlSanitizationCanBeDisabled() {
+        assertEquals(
+            """<p><a href="custom:page">page</a></p>""" + "\n",
+            render("[page](custom:page)", htmlRenderer { sanitizeUrls = false }),
+        )
+    }
+
+    @Test
     fun percentEncodesUrls() {
         val renderer = htmlRenderer { percentEncodeUrls = true }
         assertEquals(
-            """<p><a href="foo%20%C3%A4%5B%5D">a</a></p>""" + "\n",
+            """<p><a rel="nofollow" href="foo%20%C3%A4%5B%5D">a</a></p>""" + "\n",
             render("[a](foo%20ä[])", renderer),
         )
         assertEquals(
-            """<p><a href="foo%25xx">a</a></p>""" + "\n",
+            """<p><a rel="nofollow" href="foo%25xx">a</a></p>""" + "\n",
             render("[a](foo%xx)", renderer),
         )
     }

@@ -33,7 +33,7 @@ class HighlightTest {
         assertHtml("==foo====bar==", "<p><mark>foo====bar</mark></p>\n")
         assertHtml("==foo== ==bar==", "<p><mark>foo</mark> <mark>bar</mark></p>\n")
         assertHtml("`==foo==`", "<p><code>==foo==</code></p>\n")
-        assertHtml("==[link](/url)==", "<p><mark><a href=\"/url\">link</a></mark></p>\n")
+        assertHtml("==[link](/url)==", "<p><mark><a rel=\"nofollow\" href=\"/url\">link</a></mark></p>\n")
         assertHtml("==a\nb==", "<p><mark>a\nb</mark></p>\n")
         assertHtml("title\n==", "<h1>title</h1>\n")
         assertHtml(

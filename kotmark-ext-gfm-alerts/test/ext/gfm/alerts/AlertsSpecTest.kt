@@ -15,6 +15,7 @@ class AlertsSpecTest {
         val renderer =
             htmlRenderer {
                 extensions(listOf(extension))
+                sanitizeUrls = false
                 softbreak = "<br>\n"
             }
         val examples = ExampleReader.readExamples("commonmark-java/alerts-spec.txt")

@@ -38,7 +38,7 @@ class HtmlRenderer private constructor(configuration: Configuration) : Renderer 
     class Configuration internal constructor() {
         var softbreak: String = "\n"
         var escapeHtml: Boolean = false
-        var sanitizeUrls: Boolean = false
+        var sanitizeUrls: Boolean = true
         var urlSanitizer: UrlSanitizer = DefaultUrlSanitizer()
         /**
          * Optional destination transformation for core links and images, before sanitization

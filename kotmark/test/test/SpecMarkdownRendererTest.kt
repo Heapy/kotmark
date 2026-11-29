@@ -13,7 +13,10 @@ class SpecMarkdownRendererTest {
     fun everyBundledSpecExampleSurvivesMarkdownRoundTrip() {
         val parser = parser()
         val markdownRenderer = markdownRenderer()
-        val htmlRenderer = htmlRenderer { percentEncodeUrls = true }
+        val htmlRenderer = htmlRenderer {
+            sanitizeUrls = false
+            percentEncodeUrls = true
+        }
         val examples = ExampleReader.readExamples("commonmark-java/spec.txt")
         val failures = mutableListOf<String>()
         var count = 0

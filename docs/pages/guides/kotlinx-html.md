@@ -29,3 +29,13 @@ Inline $x^2$.
 ## Adapter coverage
 
 Core nodes have built-in support. For extension nodes, pass the matching adapter to `kotlinxHtmlRenderer`; an unhandled custom node is not silently converted to raw HTML.
+
+## Embedded HTML
+
+Both HTML renderers default to `escapeHtml = false` and `sanitizeUrls = true`.
+They preserve embedded HTML and sanitize Markdown link and image destinations.
+To display embedded tags as text, use `kotlinxHtmlRenderer { escapeHtml = true }`.
+
+Raw HTML is passed to the kotlinx.html consumer's unsafe-content API. String
+output supports separate opening and closing tags; DOM consumers may require
+balanced fragments. This setting applies to both inline HTML and HTML blocks.

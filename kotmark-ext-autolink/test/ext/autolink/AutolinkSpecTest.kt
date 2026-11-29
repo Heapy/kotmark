@@ -10,7 +10,10 @@ class AutolinkSpecTest {
     fun matchesUpstreamOnGfmCorpus() {
         val extensions = listOf(AutolinkExtension.create())
         val parser = parser { extensions(extensions) }
-        val renderer = htmlRenderer { extensions(extensions) }
+        val renderer = htmlRenderer {
+            extensions(extensions)
+            sanitizeUrls = false
+        }
         assertEquals(11, gfmAutolinkExamples.size)
         for (example in gfmAutolinkExamples) {
             assertEquals(example.upstreamHtml, renderer.render(parser.parse(example.source)), "GFM example ${example.number}")

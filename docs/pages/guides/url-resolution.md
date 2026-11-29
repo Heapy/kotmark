@@ -33,6 +33,7 @@ Implement `UrlResolver` to map Markdown destinations to application routes or to
 
 Core links, reference links, autolinks, and images go through resolve, optional sanitize, optional percent-encode, then HTML attribute escaping.
 
-- Raw HTML is not affected.
+- Both renderers sanitize destinations by default. They clear URLs with disallowed schemes and add `rel="nofollow"` to Markdown links. Use `sanitizeUrls = false` to preserve all schemes.
+- URLs inside embedded HTML pass through with their original attributes.
 - A fragment-only destination remains local by default.
 - With `urlResolver = null`, rendering is unchanged.

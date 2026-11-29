@@ -17,7 +17,10 @@ import kotlin.test.assertIs
 class AutolinkTest {
     private val extensions: List<Extension> = listOf(AutolinkExtension.create())
     private val parser = parser { extensions(extensions) }
-    private val renderer = htmlRenderer { extensions(extensions) }
+    private val renderer = htmlRenderer {
+        extensions(extensions)
+        sanitizeUrls = false
+    }
 
     @Test
     fun arbitrarySchemesAndUserInfo() {
@@ -104,7 +107,7 @@ class AutolinkTest {
         val configuredParser = parser { extensions(listOf(extension)) }
         val configuredRenderer = htmlRenderer { extensions(listOf(extension)) }
         assertEquals(
-            """<p>www.example.com <a href="mailto:foo@example.com">foo@example.com</a></p>""" + "\n",
+            """<p>www.example.com <a rel="nofollow" href="mailto:foo@example.com">foo@example.com</a></p>""" + "\n",
             configuredRenderer.render(
                 configuredParser.parse("www.example.com foo@example.com"),
             ),

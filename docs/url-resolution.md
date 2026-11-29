@@ -53,6 +53,9 @@ val rendererWithRouting = htmlRenderer {
 
 Core links (including references and autolinks) and images use the sequence
 **resolve → optional sanitize → optional percent-encode → HTML attribute escaping**.
+Both renderers enable `sanitizeUrls` by default. They clear destinations with
+disallowed schemes and add `rel="nofollow"` to Markdown links. Set
+`sanitizeUrls = false` to restore the previous core renderer behavior.
 Raw HTML is unaffected. Custom node renderers can call `context.resolveUrl(node,
 destination)` before applying their sanitization and encoding. Attribute providers
 still run after URL processing and can override the final attributes.

@@ -52,7 +52,7 @@ class MathTest {
         assertEquals("<p>a<span class=\"math math-inline\">x</span>b</p>\n", html.render(parser.parse("a\$x\$b")))
         assertEquals("<p><span class=\"math math-inline\">2</span></p>\n", html.render(parser.parse("$2$")))
         assertEquals(
-            "<p><a href=\"/\$url$\"><span class=\"math math-inline\">x</span></a></p>\n",
+            "<p><a rel=\"nofollow\" href=\"/\$url$\"><span class=\"math math-inline\">x</span></a></p>\n",
             html.render(parser.parse("[\$x$](/\$url$)")),
         )
         assertIs<Text>(io.heapy.kotmark.parser.parser().parse("\$x$").firstChild?.firstChild)

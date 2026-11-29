@@ -15,7 +15,7 @@ class HtmlCompatibilityTest {
     fun commonmarkCorporaHaveTheSameHtmlStructureAndTextAsTheCoreRenderer() {
         val parser = parser()
         val reference = htmlRenderer { percentEncodeUrls = true }
-        val renderer = kotlinxHtmlRenderer { escapeHtml = false; sanitizeUrls = false; percentEncodeUrls = true }
+        val renderer = kotlinxHtmlRenderer { percentEncodeUrls = true }
         val failures = mutableListOf<String>()
         val examples = listOf("commonmark-java/spec.txt", "commonmark-spec/spec.txt")
             .flatMap(ExampleReader::readExamples)
@@ -42,7 +42,7 @@ class HtmlCompatibilityTest {
     fun rendersRealDomNodesAndLeavesTheParentOpen() {
         val document = DocumentBuilderFactory.newInstance().newDocumentBuilder().newDocument()
         val element = document.createHTMLTree().div {
-            kotlinxHtmlRenderer().render(parser().parse("# Heading\n\nA **bold** & <b>tag</b>\n\n- item"), this)
+            kotlinxHtmlRenderer { escapeHtml = true }.render(parser().parse("# Heading\n\nA **bold** & <b>tag</b>\n\n- item"), this)
             span { +"after" }
         }
         assertEquals("h1", element.firstChild.nodeName)

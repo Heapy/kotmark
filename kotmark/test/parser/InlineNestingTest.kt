@@ -43,8 +43,8 @@ class InlineNestingTest {
     fun imageLimitAndBracketEmphasisOneLevelCaveat() {
         val parser = parser { maxInlineNesting = 1 }
         assertEquals("<p>![<img src=\"u\" alt=\"a\" />](v)</p>\n", renderer.render(parser.parse("![![a](u)](v)")))
-        assertEquals("<p><a href=\"u\"><em>a</em></a></p>\n", renderer.render(parser.parse("[*a*](u)")))
-        assertEquals("<p>*<a href=\"u\">a</a>*</p>\n", renderer.render(parser.parse("*[a](u)*")))
+        assertEquals("<p><a rel=\"nofollow\" href=\"u\"><em>a</em></a></p>\n", renderer.render(parser.parse("[*a*](u)")))
+        assertEquals("<p>*<a rel=\"nofollow\" href=\"u\">a</a>*</p>\n", renderer.render(parser.parse("*[a](u)*")))
     }
 
     @Test

@@ -174,7 +174,7 @@ class PathologicalTest {
     @Test
     fun autolinkEmail() {
         val email = "a@" + "a.".repeat(4_000) + "a"
-        assertRendering("<$email>", "<p><a href=\"mailto:$email\">$email</a></p>\n")
+        assertRendering("<$email>", "<p><a rel=\"nofollow\" href=\"mailto:$email\">$email</a></p>\n")
     }
 
     @Test

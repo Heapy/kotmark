@@ -30,7 +30,7 @@ class EmojiIntegrationTest {
         val document = parser.parse("| Status | Link |\n| --- | --- |\n| ==:star2:== ~~:bug:~~ | https://example.com |")
         val rendered = html.render(document)
         assertTrue("<mark>🌟</mark> <del>🐛</del>" in rendered)
-        assertTrue("<a href=\"https://example.com\">https://example.com</a>" in rendered)
+        assertTrue("<a rel=\"nofollow\" href=\"https://example.com\">https://example.com</a>" in rendered)
         assertEquals(rendered, html.render(parser.parse(markdown.render(document))))
     }
 

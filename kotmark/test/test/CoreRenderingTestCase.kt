@@ -23,6 +23,6 @@ abstract class CoreRenderingTestCase {
 
     companion object {
         private val PARSER = parser()
-        private val RENDERER = htmlRenderer()
+        private val RENDERER = htmlRenderer { sanitizeUrls = false }
     }
 }

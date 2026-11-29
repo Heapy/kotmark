@@ -131,7 +131,7 @@ class AlertsTest {
             customHtml.render(customParser.parse(source)),
         )
         assertEquals(
-            alertHtml("important", """See <a href="https://example.com">docs</a> or <code>run()</code>""", "<p>Body</p>\n"),
+            alertHtml("important", """See <a rel="nofollow" href="https://example.com">docs</a> or <code>run()</code>""", "<p>Body</p>\n"),
             customHtml.render(
                 customParser.parse(
                     "> [!IMPORTANT] See [docs](https://example.com) or `run()`\n> Body",

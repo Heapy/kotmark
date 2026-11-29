@@ -65,6 +65,11 @@ fun renderMarkdown(markdown: String): String {
     val document = parser().parse(markdown)
     return htmlRenderer().render(document)
 }</code></pre></div>
+            <h3 class="small-heading">Embedded HTML</h3>
+            <p>Both HTML renderers preserve embedded tags and blocks by default.</p>
+            <div class="code-proof"><span class="code-caption">Keep inline HTML as markup</span><pre><code data-snippet="docs/examples/src/io/heapy/kotmark/docs/examples/GettingStarted.kt#embedded-html" data-language="kotlin">val htmlWithInlineHtml = renderMarkdown("""Hello, &lt;span class="highlight"&gt;Kotlin&lt;/span&gt;!""")
+// &lt;p&gt;Hello, &lt;span class="highlight"&gt;Kotlin&lt;/span&gt;!&lt;/p&gt;</code></pre></div>
+            <p>Set <code>escapeHtml = true</code> to display tags as text. Both renderers sanitize Markdown link and image destinations by default. See <a href="guides/kotlinx-html.html#embedded-html">embedded HTML with kotlinx.html</a> for consumer-specific behavior.</p>
         </div>
     </section>
     <section class="field-section" id="spec" data-index="02" aria-labelledby="spec-title">

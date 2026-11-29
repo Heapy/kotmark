@@ -35,7 +35,7 @@ class GuidePagesTest {
     @Test
     fun urlRouting() {
         assertEquals(
-            "<p><a href=\"https://example.org/docs/guide.html\">Guide</a> " +
+            "<p><a rel=\"nofollow\" href=\"https://example.org/docs/guide.html\">Guide</a> " +
                 "<img src=\"https://cdn.example.org/assets/logo.png\" alt=\"Logo\" /></p>\n",
             routingRenderer.render(parser().parse("[Guide](guide.md) ![Logo](logo.png)")),
         )

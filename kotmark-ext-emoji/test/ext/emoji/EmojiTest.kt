@@ -68,12 +68,12 @@ class EmojiTest {
         assertEquals("<pre><code>:monkey:\n</code></pre>\n", html.render(parser.parse("    :monkey:")))
         assertEquals("<p><span title=\":monkey:\">🐒</span></p>\n", html.render(parser.parse("<span title=\":monkey:\">:monkey:</span>")))
         assertEquals("<div>\n:monkey:\n</div>\n", html.render(parser.parse("<div>\n:monkey:\n</div>")))
-        assertEquals("<p><a href=\"https://example.com/:monkey:\">https://example.com/:monkey:</a></p>\n", html.render(parser.parse("<https://example.com/:monkey:>")))
+        assertEquals("<p><a rel=\"nofollow\" href=\"https://example.com/:monkey:\">https://example.com/:monkey:</a></p>\n", html.render(parser.parse("<https://example.com/:monkey:>")))
     }
 
     @Test
     fun worksInEmphasisLinkLabelsAndImageAltText() {
-        assertEquals("<p><strong>🐒</strong> <a href=\"/:heart:\" title=\":star2:\">💬</a> <img src=\"/image\" alt=\"Gift 🎂\" /></p>\n",
+        assertEquals("<p><strong>🐒</strong> <a rel=\"nofollow\" href=\"/:heart:\" title=\":star2:\">💬</a> <img src=\"/image\" alt=\"Gift 🎂\" /></p>\n",
             html.render(parser.parse("**:monkey:** [:speech_balloon:](/:heart: \":star2:\") ![Gift :birthday:](/image)")))
     }
 

@@ -58,6 +58,7 @@ class IntegrationTest {
     private val html =
         htmlRenderer {
             extensions(extensions)
+            sanitizeUrls = false
             percentEncodeUrls = true
         }
 

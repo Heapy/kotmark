@@ -9,3 +9,8 @@ fun renderMarkdown(markdown: String): String {
     return htmlRenderer().render(document)
 }
 // endregion getting-started
+
+// region embedded-html
+val htmlWithInlineHtml = renderMarkdown("""Hello, <span class="highlight">Kotlin</span>!""")
+// <p>Hello, <span class="highlight">Kotlin</span>!</p>
+// endregion embedded-html

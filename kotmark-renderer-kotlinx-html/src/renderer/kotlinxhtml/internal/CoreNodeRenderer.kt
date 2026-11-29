@@ -5,6 +5,8 @@ import io.heapy.kotmark.renderer.NodeRenderer
 import io.heapy.kotmark.renderer.kotlinxhtml.KotlinxHtmlNodeRendererContext
 
 internal class CoreNodeRenderer(private val context: KotlinxHtmlNodeRendererContext) : NodeRenderer {
+    private var hasRawHtml = false
+
     override val nodeTypes = setOf(
         Document::class, Heading::class, Paragraph::class, BlockQuote::class, BulletList::class,
         FencedCodeBlock::class, HtmlBlock::class, ThematicBreak::class, IndentedCodeBlock::class,
@@ -31,13 +33,13 @@ internal class CoreNodeRenderer(private val context: KotlinxHtmlNodeRendererCont
                 val start = node.markerStartNumber ?: 1
                 blockContainer(node, "ol", if (start == 1) emptyMap() else mapOf("start" to start.toString()), innerLines = true)
             }
-            is ListItem -> { container(node, "li"); context.line() }
+            is ListItem -> { container(node, "li"); blockBoundary() }
             is FencedCodeBlock -> {
                 val language = node.info.orEmpty().substringBefore(' ')
                 codeBlock(node, node.literal.orEmpty(), if (language.isEmpty()) emptyMap() else mapOf("class" to "language-$language"))
             }
             is IndentedCodeBlock -> codeBlock(node, node.literal.orEmpty(), emptyMap())
-            is ThematicBreak -> { context.line(); context.element(node, "hr"); context.line() }
+            is ThematicBreak -> { blockBoundary(); context.element(node, "hr"); blockBoundary() }
             is Emphasis -> container(node, "em")
             is StrongEmphasis -> container(node, "strong")
             is Text -> context.text(node.literal.orEmpty())
@@ -60,12 +62,15 @@ internal class CoreNodeRenderer(private val context: KotlinxHtmlNodeRendererCont
                 node.title?.let { attrs["title"] = it }
                 context.element(node, "img", attrs)
             }
-            is HtmlInline -> if (context.escapeHtml) context.text(node.literal.orEmpty()) else context.raw(node.literal.orEmpty())
-            is HtmlBlock -> {
-                context.line()
-                if (context.escapeHtml) context.element(node, "p") { context.text(node.literal.orEmpty()) }
-                else context.raw(node.literal.orEmpty())
-                context.line()
+            is HtmlInline -> if (context.escapeHtml) context.text(node.literal.orEmpty()) else {
+                hasRawHtml = true
+                context.raw(node.literal.orEmpty())
+            }
+            is HtmlBlock -> if (context.escapeHtml) context.element(node, "p") { context.text(node.literal.orEmpty()) } else {
+                hasRawHtml = true
+                blockBoundary()
+                context.raw(node.literal.orEmpty())
+                blockBoundary()
             }
             is SoftLineBreak -> if (context.softbreak == "\n") context.text("\n") else context.raw(context.softbreak)
             is HardLineBreak -> { context.element(node, "br"); context.text("\n") }
@@ -73,26 +78,31 @@ internal class CoreNodeRenderer(private val context: KotlinxHtmlNodeRendererCont
         }
     }
 
+    // A raw tag can stay open across Markdown blocks and make their whitespace significant.
+    private fun blockBoundary() {
+        if (hasRawHtml) context.line()
+    }
+
     private fun container(node: Node, name: String, attributes: Map<String, String?> = emptyMap()) {
         context.element(node, name, attributes) { context.renderChildren(node) }
     }
 
     private fun codeBlock(node: Node, literal: String, attributes: Map<String, String?>) {
-        context.line()
+        blockBoundary()
         context.element(node, "pre") {
             context.element(node, "code", attributes) { context.text(literal) }
         }
-        context.line()
+        blockBoundary()
     }
 
     private fun blockContainer(node: Node, name: String, attributes: Map<String, String?> = emptyMap(), innerLines: Boolean = false) {
-        context.line()
+        blockBoundary()
         context.element(node, name, attributes) {
-            if (innerLines) context.line()
+            if (innerLines) blockBoundary()
             context.renderChildren(node)
-            if (innerLines) context.line()
+            if (innerLines) blockBoundary()
         }
-        context.line()
+        blockBoundary()
     }
 
     private fun altText(node: Node): String = buildString {

@@ -12,7 +12,10 @@ import kotlin.test.*
 class UpstreamAutolinkTest {
     private val extensions = listOf(AutolinkExtension.create())
     private val parser = parser { extensions(extensions) }
-    private val renderer = htmlRenderer { extensions(extensions) }
+    private val renderer = htmlRenderer {
+        extensions(extensions)
+        sanitizeUrls = false
+    }
     private val noWwwParser = parser { extensions(listOf(autolinkExtension { linkTypes = setOf(AutolinkType.URL, AutolinkType.EMAIL) })) }
 
     @Test

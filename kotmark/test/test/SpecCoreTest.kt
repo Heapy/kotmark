@@ -54,7 +54,10 @@ class SpecCoreTest {
         expectedOverrides: Map<String, String> = emptyMap(),
     ) {
         val parser = parser()
-        val renderer = htmlRenderer { percentEncodeUrls = true }
+        val renderer = htmlRenderer {
+            sanitizeUrls = false
+            percentEncodeUrls = true
+        }
         val failures = mutableListOf<String>()
         var count = 0
         for (example in ExampleReader.readExamples(resource)) {

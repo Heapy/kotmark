@@ -50,8 +50,8 @@ class KotlinxHtmlRenderer private constructor(configuration: Configuration) : Re
 
     @KotmarkDsl
     class Configuration internal constructor() {
-        /** Raw Markdown HTML is escaped by default, including when rendering into a DOM. */
-        var escapeHtml: Boolean = true
+        /** Set to true to emit embedded HTML as text, including when rendering into a DOM. */
+        var escapeHtml: Boolean = false
         var sanitizeUrls: Boolean = true
         var urlSanitizer: UrlSanitizer = DefaultUrlSanitizer()
         var urlResolver: UrlResolver? = null

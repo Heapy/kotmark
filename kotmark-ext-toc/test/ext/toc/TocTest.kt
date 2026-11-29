@@ -28,13 +28,13 @@ class TocTest {
     fun bothMarkersAndSkippedLevels() {
         val expected = """
             |<ul>
-            |<li><a href="#one">One</a>
+            |<li><a rel="nofollow" href="#one">One</a>
             |<ul>
-            |<li><a href="#three">Three</a></li>
-            |<li><a href="#two">Two</a></li>
+            |<li><a rel="nofollow" href="#three">Three</a></li>
+            |<li><a rel="nofollow" href="#two">Two</a></li>
             |</ul>
             |</li>
-            |<li><a href="#next">Next</a></li>
+            |<li><a rel="nofollow" href="#next">Next</a></li>
             |</ul>
             |<h1 id="one">One</h1>
             |<h3 id="three">Three</h3>
@@ -56,8 +56,8 @@ class TocTest {
         }
         assertEquals("<p>[TOC]</p>\n", htmlRenderer().render(parser().parse("[TOC]")))
         assertTrue(html("paragraph\n   [TOC] \t\n# A").startsWith("<p>paragraph</p>\n<ul>"))
-        assertTrue(html("> [TOC]\n> # A").contains("<a href=\"#a\">A</a>"))
-        assertTrue(html("- [TOC]\n\n# A").contains("<a href=\"#a\">A</a>"))
+        assertTrue(html("> [TOC]\n> # A").contains("<a rel=\"nofollow\" href=\"#a\">A</a>"))
+        assertTrue(html("- [TOC]\n\n# A").contains("<a rel=\"nofollow\" href=\"#a\">A</a>"))
     }
 
     @Test

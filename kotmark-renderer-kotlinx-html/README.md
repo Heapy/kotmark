@@ -75,14 +75,17 @@ not typeset formulas or load KaTeX.
 
 ## Configuration and custom handlers
 
-Unlike the core string renderer, defaults are `escapeHtml = true` and
-`sanitizeUrls = true`. Sanitization follows the core `DefaultUrlSanitizer` rules;
-it is not a general HTML sanitizer. Other options are `urlResolver`, `urlSanitizer`,
+Both HTML renderers default to `escapeHtml = false` and `sanitizeUrls = true`.
+To keep the previous kotlinx.html behavior, set `escapeHtml = true`. URL
+sanitization applies to Markdown links and images. Embedded HTML passes through
+with its original attributes. Other options are `urlResolver`, `urlSanitizer`,
 `percentEncodeUrls`, `omitSingleParagraphP` and `softbreak`. URL resolution runs
 before sanitization and encoding; attribute providers run afterwards.
 
-With `escapeHtml = false`, raw HTML uses the consumer's unsafe-content API and
-CommonMark block-boundary newlines are preserved. String output supports
+Ordinary Markdown blocks render compactly. With `escapeHtml = false`, embedded
+HTML uses the consumer's unsafe-content API. From the first raw HTML node onward,
+the renderer preserves CommonMark block-boundary newlines because a raw tag such
+as `<pre>` can stay open across blocks. String output supports
 unbalanced raw HTML; DOM consumers may require balanced fragments. Escaped mode
 works with DOM output. A custom `softbreak` is trusted HTML; the default newline
 is plain text.

@@ -82,9 +82,9 @@ class UrlResolverTest {
         val document = parser().parse("[section](#section) ![svg](#icon)")
         val local = htmlRenderer { urlResolver = BaseUriUrlResolver("https://example.org/page") }
         val resolved = htmlRenderer { urlResolver = BaseUriUrlResolver("https://example.org/page", true) }
-        assertEquals("<p><a href=\"#section\">section</a> <img src=\"#icon\" alt=\"svg\" /></p>\n", local.render(document))
+        assertEquals("<p><a rel=\"nofollow\" href=\"#section\">section</a> <img src=\"#icon\" alt=\"svg\" /></p>\n", local.render(document))
         assertEquals(
-            "<p><a href=\"https://example.org/page#section\">section</a> " +
+            "<p><a rel=\"nofollow\" href=\"https://example.org/page#section\">section</a> " +
                 "<img src=\"https://example.org/page#icon\" alt=\"svg\" /></p>\n",
             resolved.render(document),
         )
@@ -98,17 +98,17 @@ class UrlResolverTest {
         val link = paragraph.firstChild as Link
         val image = link.next?.next as Image
         val renderer = htmlRenderer { urlResolver = BaseUriUrlResolver("https://example.org/docs/guide/") }
-        val expected = "<p><a href=\"https://example.org/docs/guide/next.md\">page</a> " +
+        val expected = "<p><a rel=\"nofollow\" href=\"https://example.org/docs/guide/next.md\">page</a> " +
             "<img src=\"https://example.org/docs/images/example.png\" alt=\"image\" /> " +
-            "<a href=\"https://other.org\">https://other.org</a></p>\n"
+            "<a rel=\"nofollow\" href=\"https://other.org\">https://other.org</a></p>\n"
         assertEquals(expected, renderer.render(document))
         assertEquals(expected, renderer.render(document))
         assertEquals("next.md", link.destination)
         assertEquals("../images/example.png", image.destination)
         assertEquals(markdownBefore, markdownRenderer().render(document))
         assertEquals(
-            "<p><a href=\"next.md\">page</a> <img src=\"../images/example.png\" alt=\"image\" /> " +
-                "<a href=\"https://other.org\">https://other.org</a></p>\n",
+            "<p><a rel=\"nofollow\" href=\"next.md\">page</a> <img src=\"../images/example.png\" alt=\"image\" /> " +
+                "<a rel=\"nofollow\" href=\"https://other.org\">https://other.org</a></p>\n",
             htmlRenderer().render(document),
         )
     }
@@ -124,7 +124,7 @@ class UrlResolverTest {
             }
         }
         assertEquals(
-            "<p><a href=\"https://example.org/docs/next.html\">page</a> " +
+            "<p><a rel=\"nofollow\" href=\"https://example.org/docs/next.html\">page</a> " +
                 "<img src=\"https://cdn.example.org/assets/a.png\" alt=\"image\" /></p>\n",
             renderer.render(parser().parse("[page](next.md) ![image](a.png)")),
         )

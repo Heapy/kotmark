@@ -29,6 +29,13 @@ val html = htmlRenderer().render(document)
 // <p>Hello, <strong>Kotlin</strong>!</p>
 ```
 
+Both HTML renderers preserve embedded HTML by default. For example,
+`Hello, <span class="highlight">Kotlin</span>!` renders as
+`<p>Hello, <span class="highlight">Kotlin</span>!</p>`.
+Set `escapeHtml = true` to display tags as text. Both renderers sanitize Markdown
+link and image destinations by default. Embedded HTML passes through verbatim,
+including its URL attributes. See the [kotlinx.html guide](https://heapy.github.io/kotmark/guides/kotlinx-html.html#embedded-html) for DOM output.
+
 ## Specification support
 
 CommonMark 0.31.2, checked against the complete 655-example specification suite

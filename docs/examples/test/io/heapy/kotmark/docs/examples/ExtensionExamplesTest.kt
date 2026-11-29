@@ -30,12 +30,12 @@ class ExtensionExamplesTest {
         assertEquals(
             """
                 |<ul>
-                |<li><a href="#section-getting-started">Getting started</a>
+                |<li><a rel="nofollow" href="#section-getting-started">Getting started</a>
                 |<ul>
-                |<li><a href="#section-install">Install</a></li>
+                |<li><a rel="nofollow" href="#section-install">Install</a></li>
                 |</ul>
                 |</li>
-                |<li><a href="#section-usage">Usage</a></li>
+                |<li><a rel="nofollow" href="#section-usage">Usage</a></li>
                 |</ul>
                 |<h2 id="section-getting-started">Getting started</h2>
                 |<h3 id="section-install">Install</h3>
@@ -57,8 +57,8 @@ class ExtensionExamplesTest {
     @Test
     fun autolink() {
         assertEquals(
-            "<p>Visit <a href=\"https://example.com\">https://example.com</a> or write to " +
-                "<a href=\"mailto:team@example.com\">team@example.com</a>.</p>\n",
+            "<p>Visit <a rel=\"nofollow\" href=\"https://example.com\">https://example.com</a> or write to " +
+                "<a rel=\"nofollow\" href=\"mailto:team@example.com\">team@example.com</a>.</p>\n",
             renderWithAutolinks("Visit https://example.com or write to team@example.com."),
         )
         assertEquals(
