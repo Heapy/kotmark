@@ -13,6 +13,7 @@ modules:
   - kotmark-ext-gfm-alerts
   - kotmark-ext-gfm-strikethrough
   - kotmark-ext-gfm-tables
+  - kotmark-ext-github
   - kotmark-ext-heading-anchor
   - kotmark-ext-highlight
   - kotmark-ext-image-attributes

@@ -26,6 +26,10 @@ cards: []
 | [Task list items](task-list-items.md) | Checkbox list items |
 | [YAML front matter](yaml-front-matter.md) | YAML document metadata |
 
+The `kotmark-ext-github` module provides `io.heapy.kotmark.ext.github.GitHubExtensions.create()`.
+It returns a list with autolinks, footnotes, alerts, strikethrough, tables, and task list items
+using their default settings. Pass the same list to your parser and renderer.
+
 ## Registration
 
 Create one list with `io.heapy.kotmark.extensions { … }`, then pass it to

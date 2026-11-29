@@ -1,0 +1,20 @@
+apply:
+  - //library.module-template.yaml
+
+description: GitHub extension preset for Kotmark.
+
+product:
+  type: kmp/lib
+  platforms: [jvm, android, js, wasmJs, wasmWasi, linuxX64, linuxArm64, macosArm64, tvosArm64, tvosSimulatorArm64, iosArm64, iosSimulatorArm64, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64, mingwX64]
+
+dependencies:
+  - //kotmark: exported
+  - //kotmark-ext-autolink
+  - //kotmark-ext-footnotes
+  - //kotmark-ext-gfm-alerts
+  - //kotmark-ext-gfm-strikethrough
+  - //kotmark-ext-gfm-tables
+  - //kotmark-ext-task-list-items
+
+test-dependencies:
+  - $kotlin.test

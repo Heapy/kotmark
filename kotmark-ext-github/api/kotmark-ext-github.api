@@ -1,0 +1,5 @@
+public final class io/heapy/kotmark/ext/github/GitHubExtensions {
+	public static final field INSTANCE Lio/heapy/kotmark/ext/github/GitHubExtensions;
+	public static final fun create ()Ljava/util/List;
+}
+
