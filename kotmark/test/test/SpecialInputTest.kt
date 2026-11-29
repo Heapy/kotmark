@@ -84,6 +84,14 @@ class SpecialInputTest : CoreRenderingTestCase() {
     }
 
     @Test
+    fun surrogateCharacterReferencesAreReplaced() {
+        assertRendering("before&#xD800;after", "<p>before\uFFFDafter</p>\n")
+        assertRendering("&#55296;&#xDFFF;", "<p>\uFFFD\uFFFD</p>\n")
+        assertRendering("&#xD7FF;&#xE000;", "<p>\uD7FF\uE000</p>\n")
+        assertRendering("&#x1F600;&#x10FFFF;", "<p>😀\uDBFF\uDFFF</p>\n")
+    }
+
+    @Test
     fun crLfAsLineSeparatorShouldBeParsed() {
         assertRendering("foo\r\nbar", "<p>foo\nbar</p>\n")
     }

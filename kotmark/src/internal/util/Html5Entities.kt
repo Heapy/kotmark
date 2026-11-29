@@ -2151,7 +2151,7 @@ internal object Html5Entities {
             }
             return try {
                 val codePoint = num.toInt(base)
-                if (codePoint == 0) {
+                if (codePoint == 0 || codePoint in 0xD800..0xDFFF) {
                     "\uFFFD"
                 } else {
                     codePointToUtf(codePoint)
