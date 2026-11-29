@@ -95,6 +95,14 @@ class TablesTest {
     }
 
     @Test
+    fun extraDelimiterCellsLeaveTheParagraphIntact() {
+        val source = "Abc|Def\n---|-|-\n1|2"
+        assertEquals("<p>$source</p>\n", render(source))
+        val withOuterPipes = "|a|b|c|\n|-|-|-|-|\n|d|e|f|"
+        assertEquals("<p>$withOuterPipes</p>\n", render(withOuterPipes))
+    }
+
+    @Test
     fun escapedPipesPaddingAndColumnCounts() {
         assertEquals(
             tableHtml(

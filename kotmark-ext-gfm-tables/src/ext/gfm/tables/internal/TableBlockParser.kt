@@ -131,7 +131,7 @@ class TableBlockParser private constructor(
                 if (!columns.isNullOrEmpty()) {
                     val paragraph = paragraphLines.last()
                     val headerCells = split(paragraph)
-                    if (columns.size >= headerCells.size) {
+                    if (columns.size == headerCells.size) {
                         return BlockStart.of(TableBlockParser(columns, paragraph, maxCells))
                             .atIndex(state.index)
                             .replaceParagraphLines(1)
