@@ -27,6 +27,8 @@ class KotlinxHtmlRendererTest {
 
     @Test
     fun codeAndLineBreaksPreserveContent() {
+        assertEquals("<pre><code class=\"language-py\">code\n</code></pre>",
+            renderer.render(parser.parse("~~~py\tx\ncode\n~~~")))
         assertEquals("<pre><code class=\"language-kotlin\">&lt;x&gt; &amp; y\n</code></pre>",
             renderer.render(parser.parse("```kotlin title\n<x> & y\n```")))
         assertEquals("<pre><code>x\n</code></pre>", renderer.render(parser.parse("    x")))

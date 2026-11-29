@@ -395,7 +395,7 @@ private fun siteNodeRenderer(
 
 private fun renderFence(context: HtmlNodeRendererContext, repository: Path, block: FencedCodeBlock) {
     val info = block.info.orEmpty()
-    val language = info.substringBefore(' ').trim().ifEmpty { "text" }
+    val language = info.takeWhile { it != ' ' && it != '\t' }.trim().ifEmpty { "text" }
     val attributes = Regex("([A-Za-z][A-Za-z0-9_-]*)=(?:\"([^\"]*)\"|'([^']*)'|(\\S+))")
         .findAll(info)
         .associate { match ->

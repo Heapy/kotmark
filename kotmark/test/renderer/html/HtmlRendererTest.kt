@@ -50,6 +50,11 @@ class HtmlRendererTest {
     }
 
     @Test
+    fun fencedCodeLanguageEndsAtTab() {
+        assertEquals("<pre><code class=\"language-py\">code\n</code></pre>\n", render("~~~py\tx\ncode\n~~~"))
+    }
+
+    @Test
     fun escapesOrPreservesHtml() {
         val inline = "paragraph with <span id='foo'>inline &amp; html</span>"
         assertEquals(

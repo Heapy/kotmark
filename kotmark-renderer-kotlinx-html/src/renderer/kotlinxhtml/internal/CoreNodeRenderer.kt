@@ -35,7 +35,7 @@ internal class CoreNodeRenderer(private val context: KotlinxHtmlNodeRendererCont
             }
             is ListItem -> { container(node, "li"); blockBoundary() }
             is FencedCodeBlock -> {
-                val language = node.info.orEmpty().substringBefore(' ')
+                val language = node.info.orEmpty().takeWhile { it != ' ' && it != '\t' }
                 codeBlock(node, node.literal.orEmpty(), if (language.isEmpty()) emptyMap() else mapOf("class" to "language-$language"))
             }
             is IndentedCodeBlock -> codeBlock(node, node.literal.orEmpty(), emptyMap())

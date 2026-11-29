@@ -110,7 +110,8 @@ class CoreHtmlNodeRenderer(
         val attributes = linkedMapOf<String, String>()
         val info = fencedCodeBlock.info
         if (!info.isNullOrEmpty()) {
-            attributes["class"] = "language-${info.substringBefore(' ')}"
+            val language = info.takeWhile { it != ' ' && it != '\t' }
+            attributes["class"] = "language-$language"
         }
         renderCodeBlock(fencedCodeBlock.literal.orEmpty(), fencedCodeBlock, attributes)
     }
