@@ -173,8 +173,12 @@ class LinkReferenceDefinitionParser {
             if (!scanner.hasNext()) {
                 title?.append('\n')
             }
-        } else {
+        } else if (referenceValid) {
+            // The destination ended on an earlier line; this line can start a definition.
             state = State.START_DEFINITION
+        } else {
+            // Only a title may follow the destination on the same line.
+            return false
         }
         return true
     }

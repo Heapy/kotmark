@@ -41,6 +41,16 @@ class LinkReferenceDefinitionParserTest {
     }
 
     @Test
+    fun textAfterDestinationStaysInParagraph() {
+        for (line in listOf("[foo]: /url bar", "[foo]: /url [bar]: /url2", "[foo]: /url``_> [bar]: /url2")) {
+            val parser = LinkReferenceDefinitionParser()
+            parser.parseLine(line)
+            assertTrue(parser.definitions.isEmpty(), line)
+            assertEquals(line, parser.paragraphLines.content)
+        }
+    }
+
+    @Test
     fun multilineTitle() {
         val parser = LinkReferenceDefinitionParser()
         parser.parseLine("[foo]: /url 'two")
