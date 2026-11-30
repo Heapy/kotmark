@@ -4,6 +4,64 @@ import kotlin.test.Test
 
 class ListTightLooseTest : CoreRenderingTestCase() {
     @Test
+    fun tightListWithBlankLineInUnclosedFencedCodeBlock() {
+        assertRendering(
+            "- a\n- ```\n\n- b\n",
+            """
+                |<ul>
+                |<li>a</li>
+                |<li>
+                |<pre><code>
+                |</code></pre>
+                |</li>
+                |<li>b</li>
+                |</ul>
+                |
+            """.trimMargin(),
+        )
+    }
+
+    @Test
+    fun tightOuterWithBlankLineInNestedFencedCodeBlock() {
+        assertRendering(
+            "- - ```\n\n  b\n",
+            """
+                |<ul>
+                |<li>
+                |<ul>
+                |<li>
+                |<pre><code>
+                |</code></pre>
+                |</li>
+                |</ul>
+                |b</li>
+                |</ul>
+                |
+            """.trimMargin(),
+        )
+    }
+
+    @Test
+    fun looseBlankLineAfterFencedCodeBlockInBlockQuote() {
+        assertRendering(
+            "- > ```\n\n- b\n",
+            """
+                |<ul>
+                |<li>
+                |<blockquote>
+                |<pre><code></code></pre>
+                |</blockquote>
+                |</li>
+                |<li>
+                |<p>b</p>
+                |</li>
+                |</ul>
+                |
+            """.trimMargin(),
+        )
+    }
+
+    @Test
     fun looseBlankLineAfterHtmlBlock() {
         assertRendering(
             "- <!-- comment -->\n\n  bar\n",

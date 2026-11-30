@@ -1,6 +1,7 @@
 package io.heapy.kotmark.internal
 
 import io.heapy.kotmark.node.Block
+import io.heapy.kotmark.node.FencedCodeBlock
 import io.heapy.kotmark.node.ListBlock
 import io.heapy.kotmark.node.ListItem
 import io.heapy.kotmark.parser.block.AbstractBlockParser
@@ -30,8 +31,8 @@ class ListItemParser(
     }
 
     override fun tryContinue(parserState: ParserState): BlockContinue? {
-        // Blank lines inside a continuing block must not affect the list's tightness later.
-        previousLineBlank = lineBlank
+        // A blank line inside an open fence belongs to its code.
+        previousLineBlank = lineBlank && parserState.activeBlockParser.block !is FencedCodeBlock
         lineBlank = parserState.isBlank
         if (lineBlank) {
             if (block.firstChild == null) {

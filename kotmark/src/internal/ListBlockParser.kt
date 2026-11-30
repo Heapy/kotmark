@@ -3,6 +3,7 @@ package io.heapy.kotmark.internal
 import io.heapy.kotmark.internal.util.Parsing
 import io.heapy.kotmark.node.Block
 import io.heapy.kotmark.node.BulletList
+import io.heapy.kotmark.node.FencedCodeBlock
 import io.heapy.kotmark.node.ListBlock
 import io.heapy.kotmark.node.ListItem
 import io.heapy.kotmark.node.OrderedList
@@ -38,7 +39,12 @@ class ListBlockParser(
             hadBlankLine = true
             linesAfterBlank = 0
         } else if (hadBlankLine) {
-            linesAfterBlank++
+            if (linesAfterBlank == 0 && parserState.activeBlockParser.block is FencedCodeBlock) {
+                // The open fence consumed the preceding blank line.
+                hadBlankLine = false
+            } else {
+                linesAfterBlank++
+            }
         }
         return BlockContinue.AtIndex(parserState.index)
     }
