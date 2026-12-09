@@ -42,7 +42,7 @@ Its JVM compatibility tests download [jsoup 1.24.1](https://github.com/jhy/jsoup
 Neither library's sources are vendored; jsoup is test-only.
 
 Build plugins are downloaded dependencies, not vendored sources. The installer
-launchers are from [ktc-plugins v0.3.2](https://github.com/Heapy/ktc-plugins/releases/tag/v0.3.2)
+launchers are from [ktc-plugins v0.3.3](https://github.com/Heapy/ktc-plugins/releases/tag/v0.3.3)
 and contain pinned binary checksums. Plugin source commits and individual file
 hashes are recorded in [ktc-plugins.lock.yaml](ktc-plugins.lock.yaml):
 
