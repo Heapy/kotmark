@@ -152,13 +152,10 @@ class TableBlockParser private constructor(
             val row = line.content
             val nonSpace = Characters.skipSpaceTab(row, 0, row.length)
             var cellStart = nonSpace
-            var cellEnd = row.length
             if (nonSpace < row.length && row[nonSpace] == '|') {
-                cellStart = nonSpace + 1
-                val nonSpaceEnd =
-                    Characters.skipSpaceTabBackwards(row, row.length - 1, cellStart)
-                cellEnd = nonSpaceEnd + 1
+                cellStart++
             }
+            val cellEnd = Characters.skipSpaceTabBackwards(row, row.length - 1, cellStart) + 1
             val cells = mutableListOf<SourceLine>()
             val content = StringBuilder()
             var index = cellStart

@@ -9,7 +9,6 @@ import io.heapy.kotmark.node.Heading
 import io.heapy.kotmark.node.HtmlBlock
 import io.heapy.kotmark.node.IndentedCodeBlock
 import io.heapy.kotmark.node.ListBlock
-import io.heapy.kotmark.node.Paragraph
 import io.heapy.kotmark.node.SourceSpan
 import io.heapy.kotmark.node.ThematicBreak
 import io.heapy.kotmark.parser.IncludeSourceSpans
@@ -132,7 +131,7 @@ class DocumentParser(
         var startedNewBlock = false
         var lastIndex = index
 
-        var tryBlockStarts = blockParser.block is Paragraph || blockParser.isContainer()
+        var tryBlockStarts = blockParser.isContainer() || blockParser.canHaveLazyContinuationLines()
         while (tryBlockStarts) {
             lastIndex = index
             findNextNonSpace()
@@ -221,10 +220,11 @@ class DocumentParser(
         currentColumn = 0
         columnIsInTab = false
 
-        val lineContent = prepareLine(inputLine)
+        val start = if (inputIndex == 0 && inputLine.startsWith('\uFEFF')) 1 else 0
+        val lineContent = prepareLine(inputLine.substring(start))
         val sourceSpan =
             if (includeSourceSpans != IncludeSourceSpans.NONE) {
-                SourceSpan.of(lineIndex, 0, inputIndex, lineContent.length)
+                SourceSpan.of(lineIndex, start, inputIndex + start, lineContent.length)
             } else {
                 null
             }

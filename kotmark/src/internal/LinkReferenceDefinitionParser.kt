@@ -69,11 +69,13 @@ class LinkReferenceDefinitionParser {
 
     fun removeLines(lines: Int): List<SourceSpan> {
         // Replacing paragraph lines must preserve spans already committed to a definition.
-        val firstRemoved = (sourceSpans.size - lines).coerceAtLeast(referenceSourceSpanCount)
-        val removedSpans = sourceSpans.subList(firstRemoved, sourceSpans.size).toList()
         val paragraphLines = paragraphLinesField.lines
-        paragraphLinesField = SourceLines.of(paragraphLines.subList(0, (paragraphLines.size - lines).coerceAtLeast(0)))
-        sourceSpans.subList(firstRemoved, sourceSpans.size).clear()
+        val removedLineCount = minOf(lines, paragraphLines.size)
+        val firstRemoved = maxOf(sourceSpans.size - removedLineCount, referenceSourceSpanCount)
+        val spanView = sourceSpans.subList(firstRemoved, sourceSpans.size)
+        val removedSpans = spanView.toList()
+        paragraphLinesField = SourceLines.of(paragraphLines.subList(0, paragraphLines.size - removedLineCount))
+        spanView.clear()
         return removedSpans
     }
 

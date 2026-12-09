@@ -34,17 +34,17 @@ class CoreMarkdownNodeRenderer(
     private val writer = context.writer
     private val textEscape =
         asciiMatcher {
-            anyOf("[]<>`*_&\n\\")
+            anyOf("[]<>`*_&\n\r\\")
             anyOf(context.specialCharacters)
         }
     private val textEscapeInHeading =
         asciiMatcher(textEscape) { c('#') }
     private val linkDestinationNeedsAngleBrackets =
-        asciiMatcher { anyOf(" ()<>\n\\") }
+        asciiMatcher { anyOf(" ()<>\n\r\\") }
     private val linkDestinationEscape =
-        asciiMatcher { anyOf("<>\n\\&") }
+        asciiMatcher { anyOf("<>\n\r\\&") }
     private val linkTitleEscapeInQuotes =
-        asciiMatcher { anyOf("\"\n\\&") }
+        asciiMatcher { anyOf("\"\n\r\\&") }
     private val orderedListMarkerPattern = Regex("^([0-9]{1,9})([.)])")
     private var listHolder: ListHolder? = null
 
@@ -279,7 +279,7 @@ class CoreMarkdownNodeRenderer(
     }
 
     override fun visit(hardLineBreak: HardLineBreak) {
-        writer.raw("  ")
+        writer.raw(if (writer.isAtLineStart) "\\" else "  ")
         writer.line()
     }
 

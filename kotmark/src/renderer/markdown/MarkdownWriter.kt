@@ -163,6 +163,8 @@ class MarkdownWriter(
     private fun appendEscaped(character: Char) {
         if (character == '\n') {
             buffer.append("&#10;")
+        } else if (character == '\r') {
+            buffer.append("&#13;")
         } else {
             buffer.append('\\')
             buffer.append(character)

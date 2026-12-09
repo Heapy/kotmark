@@ -3,7 +3,7 @@
 package io.heapy.kotmark.testfixtures.generated
 
 // Source: commonmark-spec/spec.txt
-internal fun corpus5(): String = buildString(205785) {
+internal fun corpus5(): String = buildString(205911) {
     append("""
         |---
         |title: CommonMark Spec
@@ -316,6 +316,9 @@ internal fun corpus5(): String = buildString(205785) {
         |of [characters] rather than bytes.  A conforming parser may be limited
         |to a certain encoding.
         |
+        |A byte order mark (`U+FEFF`) at the very start of the document is
+        |ignored. Anywhere else, `U+FEFF` is an ordinary character.
+        |
         |A [line](@) is a sequence of zero or more [characters]
         |other than line feed (`U+000A`) or carriage return (`U+000D`),
         |followed by a [line ending] or by the end of file.
@@ -388,12 +391,12 @@ internal fun corpus5(): String = buildString(205785) {
         |</code></pre>
         |````````````````````````````````
         |
-        |In the following example, a continuation paragraph of a list
-        |item is indented with a tab; this has exactly the same effect
-        |as${' '}
+        |
     """.trimMargin())
     append("""
-        |indentation with four spaces would:
+        |In the following example, a continuation paragraph of a list
+        |item is indented with a tab; this has exactly the same effect
+        |as indentation with four spaces would:
         |
         |```````````````````````````````` example
         |  - foo
@@ -608,15 +611,15 @@ internal fun corpus5(): String = buildString(205785) {
         |
         |
         |But they work in all other contexts, including URLs and link titles,
-        |link references, and [info strings] in [fenced code blocks]:
+        |link references, and [info strings
+    """.trimMargin())
+    append("""
+        |] in [fenced code blocks]:
         |
         |```````````````````````````````` example
         |[foo](/bar\* "ti\*tle")
         |.
-        |<p><a href="/bar*" title="ti*tl
-    """.trimMargin())
-    append("""
-        |e">foo</a></p>
+        |<p><a href="/bar*" title="ti*tle">foo</a></p>
         |````````````````````````````````
         |
         |
@@ -767,17 +770,17 @@ internal fun corpus5(): String = buildString(205785) {
         |````````````````````````````````
         |
         |
-        |```````````````````````````````` example
+        |````
+    """.trimMargin())
+    append("""
+        |```````````````````````````` example
         |``` f&ouml;&ouml;
         |foo
         |```
         |.
         |<pre><code class="language-föö">foo
         |</code></pre>
-        |```````````
-    """.trimMargin())
-    append("""
-        |`````````````````````
+        |````````````````````````````````
         |
         |
         |Entity and numeric character references are treated as literal
@@ -972,17 +975,17 @@ internal fun corpus5(): String = buildString(205785) {
         |
         |More than three characters may be used:
         |
-        |```````````````````````````````` example
+        |`````````````````
+    """.trimMargin())
+    append("""
+        |``````````````` example
         |_____________________________________
         |.
         |<hr />
         |````````````````````````````````
         |
         |
-        |Spaces and tabs are${' '}
-    """.trimMargin())
-    append("""
-        |allowed between the characters:
+        |Spaces and tabs are allowed between the characters:
         |
         |```````````````````````````````` example
         | - - -
@@ -1180,7 +1183,10 @@ internal fun corpus5(): String = buildString(205785) {
         |
         |This is not a heading, because the first `#` is escaped:
         |
-        |```````````````````````````````` example
+        |````````````````````````````````
+    """.trimMargin())
+    append("""
+        | example
         |\## foo
         |.
         |<p>## foo</p>
@@ -1189,10 +1195,7 @@ internal fun corpus5(): String = buildString(205785) {
         |
         |Contents are parsed as inlines:
         |
-        |`````````````````````````
-    """.trimMargin())
-    append("""
-        |``````` example
+        |```````````````````````````````` example
         |# foo *bar* \*baz\*
         |.
         |<h1>foo <em>bar</em> *baz*</h1>
@@ -1380,16 +1383,16 @@ internal fun corpus5(): String = buildString(205785) {
         |---------
         |.
         |<h1>Foo <em>bar</em></h1>
-        |<h2>Foo <em>bar</em></h2>
+        |<
+    """.trimMargin())
+    append("""
+        |h2>Foo <em>bar</em></h2>
         |````````````````````````````````
         |
         |
         |The content of the header may span more than one line:
         |
-        |``````````
-    """.trimMargin())
-    append("""
-        |`````````````````````` example
+        |```````````````````````````````` example
         |Foo *bar
         |baz*
         |====
@@ -1650,7 +1653,10 @@ internal fun corpus5(): String = buildString(205785) {
         |---
         |.
         |<pre><code>foo
-        |</code></pre>
+        |</code></
+    """.trimMargin())
+    append("""
+        |pre>
         |<hr />
         |````````````````````````````````
         |
@@ -1661,9 +1667,6 @@ internal fun corpus5(): String = buildString(205785) {
         |.
         |<blockquote>
         |<p>foo</p>
-        |
-    """.trimMargin())
-    append("""
         |</blockquote>
         |<hr />
         |````````````````````````````````
@@ -1889,14 +1892,14 @@ internal fun corpus5(): String = buildString(205785) {
         |.
         |<p>Foo
         |bar</p>
-        |````````````````````````````````
+        |`````
+    """.trimMargin())
+    append("""
+        |```````````````````````````
         |
         |
         |However, any non-blank line with fewer than four spaces of indentation ends
-        |the code block immed
-    """.trimMargin())
-    append("""
-        |iately.  So a paragraph may occur immediately
+        |the code block immediately.  So a paragraph may occur immediately
         |after indented code:
         |
         |```````````````````````````````` example
@@ -2049,7 +2052,10 @@ internal fun corpus5(): String = buildString(205785) {
         |<p><code>foo</code></p>
         |````````````````````````````````
         |
-        |The closing code fence must use the same character as the opening
+        |The closing code fence must use the same character as the openin
+    """.trimMargin())
+    append("""
+        |g
         |fence:
         |
         |```````````````````````````````` example
@@ -2061,10 +2067,7 @@ internal fun corpus5(): String = buildString(205785) {
         |<pre><code>aaa
         |~~~
         |</code></pre>
-        |````````````````````````
-    """.trimMargin())
-    append("""
-        |````````
+        |````````````````````````````````
         |
         |
         |```````````````````````````````` example
@@ -2325,7 +2328,10 @@ internal fun corpus5(): String = buildString(205785) {
         |normally indicated by adding a class to the `code` element consisting
         |of `language-` followed by the language name.
         |
-        |```````````````````````````````` example
+        |```````````````````````````````
+    """.trimMargin())
+    append("""
+        |` example
         |```ruby
         |def foo(x)
         |  return 3
@@ -2336,10 +2342,7 @@ internal fun corpus5(): String = buildString(205785) {
         |  return 3
         |end
         |</code></pre>
-        |```
-    """.trimMargin())
-    append("""
-        |`````````````````````````````
+        |````````````````````````````````
         |
         |
         |```````````````````````````````` example
@@ -2461,14 +2464,14 @@ internal fun corpus5(): String = buildString(205785) {
         |HTML blocks continue until they are closed by their appropriate
         |[end condition], or the last line of the document or other [container
         |block](#container-blocks).  This means any HTML **within an HTML
-        |block** that might otherwise be recognised as a start condition will
+        |block** that might otherwise be recognis
+    """.trimMargin())
+    append("""
+        |ed as a start condition will
         |be ignored by the parser and passed through as-is, without changing
         |the parser's state.
         |
-        |For inst
-    """.trimMargin())
-    append("""
-        |ance, `<pre>` within an HTML block started by `<table>` will not affect
+        |For instance, `<pre>` within an HTML block started by `<table>` will not affect
         |the parser state; as the HTML block was started in by start condition 6, it
         |will end at any blank line. This can be surprising:
         |
@@ -2683,7 +2686,10 @@ internal fun corpus5(): String = buildString(205785) {
         |
         |To start an [HTML block] with a tag that is *not* in the
         |list of block-level tags in (6), you must put the tag by
-        |itself on the first line (and it must be complete):
+        |itself on the first line (and it must be
+    """.trimMargin())
+    append("""
+        | complete):
         |
         |```````````````````````````````` example
         |<a href="foo">
@@ -2693,10 +2699,7 @@ internal fun corpus5(): String = buildString(205785) {
         |<a href="foo">
         |*bar*
         |</a>
-        |``````````````````
-    """.trimMargin())
-    append("""
-        |``````````````
+        |````````````````````````````````
         |
         |
         |In type 7 blocks, the [tag name] can be anything:
@@ -2928,7 +2931,10 @@ internal fun corpus5(): String = buildString(205785) {
         |<style>p{color:red;}</style>
         |*foo*
         |.
-        |<style>p{color:red;}</style>
+        |<style>p{color:red;}</s
+    """.trimMargin())
+    append("""
+        |tyle>
         |<p><em>foo</em></p>
         |````````````````````````````````
         |
@@ -2936,9 +2942,6 @@ internal fun corpus5(): String = buildString(205785) {
         |```````````````````````````````` example
         |<!-- foo -->*bar*
         |*baz*
-        |
-    """.trimMargin())
-    append("""
         |.
         |<!-- foo -->*bar*
         |<p><em>baz</em></p>
@@ -3165,11 +3168,11 @@ internal fun corpus5(): String = buildString(205785) {
         |
         |Some Markdown implementations have adopted a convention of
         |interpreting content inside tags as text if the open tag has
-        |the attribute `markdown=1`.  The rule given above seems a simpler and
-        |more elegant way of achieving the same expressive power, wh
+        |the
     """.trimMargin())
     append("""
-        |ich is also
+        | attribute `markdown=1`.  The rule given above seems a simpler and
+        |more elegant way of achieving the same expressive power, which is also
         |much simpler to parse.
         |
         |The main potential drawback is that one can no longer paste HTML
@@ -3382,14 +3385,14 @@ internal fun corpus5(): String = buildString(205785) {
         |
         |[foo]
         |.
-        |<p><a href="/url%5Cbar*baz" title="foo&quot;bar\baz">foo</a></p>
+        |<p><a h
+    """.trimMargin())
+    append("""
+        |ref="/url%5Cbar*baz" title="foo&quot;bar\baz">foo</a></p>
         |````````````````````````````````
         |
         |
-        |A link can come before its corres
-    """.trimMargin())
-    append("""
-        |ponding definition:
+        |A link can come before its corresponding definition:
         |
         |```````````````````````````````` example
         |[foo]
@@ -3597,15 +3600,15 @@ internal fun corpus5(): String = buildString(205785) {
         |kinds of blocks forms a [paragraph](@).
         |The contents of the paragraph are the result of parsing the
         |paragraph's raw content as inlines.  The paragraph's raw content
-        |is formed by concatenating the lines and removing initial and final
+        |is${' '}
+    """.trimMargin())
+    append("""
+        |formed by concatenating the lines and removing initial and final
         |spaces or tabs.
         |
         |A simple example with two paragraphs:
         |
-        |`````
-    """.trimMargin())
-    append("""
-        |``````````````````````````` example
+        |```````````````````````````````` example
         |aaa
         |
         |bbb
@@ -3776,15 +3779,15 @@ internal fun corpus5(): String = buildString(205785) {
         |3.  **Consecutiveness.**  A document cannot contain two [block
         |    quotes] in a row unless there is a [blank line] between them.
         |
-        |Nothing else counts as a [block quote](#block-quotes).
+        |Noth
+    """.trimMargin())
+    append("""
+        |ing else counts as a [block quote](#block-quotes).
         |
         |Here is a simple example:
         |
         |```````````````````````````````` example
-        |> # Fo
-    """.trimMargin())
-    append("""
-        |o
+        |> # Foo
         |> bar
         |> baz
         |.
@@ -4033,7 +4036,10 @@ internal fun corpus5(): String = buildString(205785) {
         |> foo
         |> bar
         |.
-        |<blockquote>
+        |<
+    """.trimMargin())
+    append("""
+        |blockquote>
         |<p>foo
         |bar</p>
         |</blockquote>
@@ -4042,10 +4048,7 @@ internal fun corpus5(): String = buildString(205785) {
         |
         |To get a block quote with two paragraphs, use:
         |
-        |``
-    """.trimMargin())
-    append("""
-        |`````````````````````````````` example
+        |```````````````````````````````` example
         |> foo
         |>
         |> bar
@@ -4240,13 +4243,13 @@ internal fun corpus5(): String = buildString(205785) {
         |
         |
         |And let *M* be the marker `1.`, and *N* = 2.  Then rule #1 says
-        |that the following is an ordered list item with start number 1,
-        |and the same contents as *Ls*:
-        |
-        |````````````````````````````````
+        |th
     """.trimMargin())
     append("""
-        | example
+        |at the following is an ordered list item with start number 1,
+        |and the same contents as *Ls*:
+        |
+        |```````````````````````````````` example
         |1.  A paragraph
         |    with two lines.
         |
@@ -4475,17 +4478,17 @@ internal fun corpus5(): String = buildString(205785) {
         |````````````````````````````````
         |
         |
-        |```````````````````````````````` example
+        |```````````````
+    """.trimMargin())
+    append("""
+        |````````````````` example
         |1234567890. not ok
         |.
         |<p>1234567890. not ok</p>
         |````````````````````````````````
         |
         |
-        |A start number may
-    """.trimMargin())
-    append("""
-        | begin with 0s:
+        |A start number may begin with 0s:
         |
         |```````````````````````````````` example
         |0. ok
@@ -4674,11 +4677,11 @@ internal fun corpus5(): String = buildString(205785) {
         |3.  **Item starting with a blank line.**  If a sequence of lines *Ls*
         |    starting with a single [blank line] constitute a (possibly empty)
         |    sequence of blocks *Bs*, and *M* is a list marker of width *W*,
-        |    then the result of prepending *M* to the first line of *Ls*, and
-        |    preceding subsequent lines of *Ls* by *W + 1* spaces of in
+        |    t
     """.trimMargin())
     append("""
-        |dentation, is a
+        |hen the result of prepending *M* to the first line of *Ls*, and
+        |    preceding subsequent lines of *Ls* by *W + 1* spaces of indentation, is a
         |    list item with *Bs* as its contents.
         |    If a line is empty, then it need not be indented.  The type of the
         |    list item (bullet or ordered) is determined by the type of its list
@@ -4911,13 +4914,13 @@ internal fun corpus5(): String = buildString(205785) {
         |
         |5.  **Laziness.**  If a string of lines *Ls* constitute a [list
         |    item](#list-items) with contents *Bs*, then the result of deleting
-        |    some or all of the indentation from one or more lines in which the
-        |    next character other than a space or tab after the indentation is
-        |    [paragraph continuation text] is a
-        | ${' '}
+        |    some or all of the indentation from one or more line
     """.trimMargin())
     append("""
-        |  list item with the same contents and attributes.  The unindented
+        |s in which the
+        |    next character other than a space or tab after the indentation is
+        |    [paragraph continuation text] is a
+        |    list item with the same contents and attributes.  The unindented
         |    lines are called
         |    [lazy continuation line](@)s.
         |
@@ -5153,12 +5156,12 @@ internal fun corpus5(): String = buildString(205785) {
         |   indented twice — 8 spaces or two tabs."
         |
         |These rules specify that a paragraph under a list item must be indented
-        |four spaces (presumably, from the left margin, rather than the start of
-        |the list marker, but this is not said), and that code under a list item
-        |mu
+        |four spaces (presuma
     """.trimMargin())
     append("""
-        |st be indented eight spaces instead of the usual four.  They also say
+        |bly, from the left margin, rather than the start of
+        |the list marker, but this is not said), and that code under a list item
+        |must be indented eight spaces instead of the usual four.  They also say
         |that a block quote must be indented, but not by how much; however, the
         |example given has four spaces indentation.  Although nothing is said
         |about other kinds of block-level content, it is certainly reasonable to
@@ -5294,12 +5297,12 @@ internal fun corpus5(): String = buildString(205785) {
         |   bar ${' '}
         |```
         |
-        |Arguably this text does read like a list item with `bar` as a subparagraph,
-        |which may count in favor of the proposal.  However, on this proposal indented
-        |code would have to be indented six spaces a
+        |Arguably this text does read like a list item with `bar` as a subparagr
     """.trimMargin())
     append("""
-        |fter the list marker.  And this
+        |aph,
+        |which may count in favor of the proposal.  However, on this proposal indented
+        |code would have to be indented six spaces after the list marker.  And this
         |would break a lot of existing Markdown, which has the pattern:
         |
         |``` markdown
@@ -5446,17 +5449,17 @@ internal fun corpus5(): String = buildString(205785) {
         |
         |``` markdown
         |I need to buy
-        |- new shoes
+        |-
+    """.trimMargin())
+    append("""
+        | new shoes
         |- a coat
         |- a plane ticket
         |```
         |
         |by itself should be a paragraph followed by a nested sublist.
         |
-        |Since it is well esta
-    """.trimMargin())
-    append("""
-        |blished Markdown practice to allow lists to
+        |Since it is well established Markdown practice to allow lists to
         |interrupt paragraphs inside list items, the [principle of
         |uniformity] requires us to allow this outside list items as
         |well.  ([reStructuredText](https://docutils.sourceforge.net/rst.html)
@@ -5722,14 +5725,14 @@ internal fun corpus5(): String = buildString(205785) {
         |````````````````````````````````
         |
         |
-        |These are loose lists, even though there are no blank lines between the items,
+        |These are loose lists, even though there are no blank lines between th
+    """.trimMargin())
+    append("""
+        |e items,
         |because one of the items directly contains two block-level elements
         |with a blank line between them:
         |
-        |````````````````
-    """.trimMargin())
-    append("""
-        |```````````````` example
+        |```````````````````````````````` example
         |- a
         |- b
         |
@@ -6007,17 +6010,17 @@ internal fun corpus5(): String = buildString(205785) {
         |This example also illustrates stripping of a single leading and
         |trailing space:
         |
-        |```````````````````````````````` example
+        |```````````````````````````````
+    """.trimMargin())
+    append("""
+        |` example
         |`` foo ` bar ``
         |.
         |<p><code>foo ` bar</code></p>
         |````````````````````````````````
         |
         |
-        |This example shows the motivation
-    """.trimMargin())
-    append("""
-        | for stripping leading and trailing
+        |This example shows the motivation for stripping leading and trailing
         |spaces:
         |
         |```````````````````````````````` example
@@ -6208,16 +6211,16 @@ internal fun corpus5(): String = buildString(205785) {
         |`foo``bar``
         |.
         |<p>`foo<code>bar</code></p>
-        |````````````````````````````````
+        |``````````
+    """.trimMargin())
+    append("""
+        |``````````````````````
         |
         |
         |## Emphasis and strong emphasis
         |
         |John Gruber's original [Markdown syntax
-        |description](https://daringf
-    """.trimMargin())
-    append("""
-        |ireball.net/projects/markdown/syntax#em) says:
+        |description](https://daringfireball.net/projects/markdown/syntax#em) says:
         |
         |> Markdown treats asterisks (`*`) and underscores (`_`) as indicators of
         |> emphasis. Text wrapped with one `*` or `_` will be wrapped with an HTML
@@ -6336,13 +6339,13 @@ internal fun corpus5(): String = buildString(205785) {
         |    preceded by a [Unicode punctuation character].
         |
         |3.  A single `*` character [can close emphasis](@)
-        |    iff it is part of a [right-flanking delimiter run].
-        |
-        |4.  A single `_` character [can close emphasis] iff
-        |    it is part of a [right-
+        |    iff it
     """.trimMargin())
     append("""
-        |flanking delimiter run]
+        | is part of a [right-flanking delimiter run].
+        |
+        |4.  A single `_` character [can close emphasis] iff
+        |    it is part of a [right-flanking delimiter run]
         |    and either (a) not part of a [left-flanking delimiter run]
         |    or (b) part of a [left-flanking delimiter run]
         |    followed by a [Unicode punctuation character].
@@ -6431,14 +6434,14 @@ internal fun corpus5(): String = buildString(205785) {
         |*foo bar*
         |.
         |<p><em>foo bar</em></p>
-        |````````````````````````````````
+        |``````````````````````````
+    """.trimMargin())
+    append("""
+        |``````
         |
         |
         |This is not emphasis, because the opening `*` is followed by
-        |whitespace, and hence not part of a [left-flanking delim
-    """.trimMargin())
-    append("""
-        |iter run]:
+        |whitespace, and hence not part of a [left-flanking delimiter run]:
         |
         |```````````````````````````````` example
         |a * foo bar*
@@ -6653,7 +6656,10 @@ internal fun corpus5(): String = buildString(205785) {
         |This is not emphasis, because the second `_` is
         |preceded by punctuation and followed by an alphanumeric:
         |
-        |```````````````````````````````` example
+        |```````````````
+    """.trimMargin())
+    append("""
+        |````````````````` example
         |_(_foo)
         |.
         |<p>_(_foo)</p>
@@ -6662,10 +6668,7 @@ internal fun corpus5(): String = buildString(205785) {
         |
         |This is emphasis within emphasis:
         |
-        |`````
-    """.trimMargin())
-    append("""
-        |``````````````````````````` example
+        |```````````````````````````````` example
         |_(_foo_)_
         |.
         |<p><em>(<em>foo</em>)</em></p>
@@ -6864,13 +6867,13 @@ internal fun corpus5(): String = buildString(205785) {
         |```````````````````````````````` example
         |**Gomphocarpus (*Gomphocarpus physocarpus*, syn.
         |*Asclepias physocarpa*)**
+    """.trimMargin())
+    append("""
+        |
         |.
         |<p><strong>Gomphocarpus (<em>Gomphocarpus physocarpus</em>, syn.
         |<em>Asclepias physocarpa</em>)</strong></p>
-        |``````````````
-    """.trimMargin())
-    append("""
-        |``````````````````
+        |````````````````````````````````
         |
         |
         |```````````````````````````````` example
@@ -7064,17 +7067,17 @@ internal fun corpus5(): String = buildString(205785) {
         |````````````````````````````````
         |
         |
-        |```````````````````````````````` example
+        |`````````````````````````
+    """.trimMargin())
+    append("""
+        |``````` example
         |*foo**bar***
         |.
         |<p><em>foo<strong>bar</strong></em></p>
         |````````````````````````````````
         |
         |
-        |When the lengths of${' '}
-    """.trimMargin())
-    append("""
-        |the interior closing and opening
+        |When the lengths of the interior closing and opening
         |delimiter runs are *both* multiples of 3, though,
         |they can match to create emphasis:
         |
@@ -7266,17 +7269,17 @@ internal fun corpus5(): String = buildString(205785) {
         |foo *****
         |.
         |<p>foo *****</p>
-        |````````````````````````````````
+        |`````````````````
+    """.trimMargin())
+    append("""
+        |```````````````
         |
         |
         |```````````````````````````````` example
         |foo **\***
         |.
         |<p>foo <strong>*</strong></p>
-        |````````````````````````
-    """.trimMargin())
-    append("""
-        |````````
+        |````````````````````````````````
         |
         |
         |```````````````````````````````` example
@@ -7495,7 +7498,10 @@ internal fun corpus5(): String = buildString(205785) {
         |_____foo_____
         |.
         |<p><em><strong><strong>foo</strong></strong></em></p>
-        |````````````````````````````````
+        |````````````
+    """.trimMargin())
+    append("""
+        |````````````````````
         |
         |
         |Rule 15:
@@ -7504,10 +7510,7 @@ internal fun corpus5(): String = buildString(205785) {
         |*foo _bar* baz_
         |.
         |<p><em>foo _bar</em> baz_</p>
-        |````
-    """.trimMargin())
-    append("""
-        |````````````````````````````
+        |````````````````````````````````
         |
         |
         |```````````````````````````````` example
@@ -7650,14 +7653,14 @@ internal fun corpus5(): String = buildString(205785) {
         |  characters (`"`), including a `"` character only if it is
         |  backslash-escaped, or
         |
-        |- a sequence of zero or more characters between straight single-quote
+        |- a sequence of zero or more characters between straight single-qu
+    """.trimMargin())
+    append("""
+        |ote
         |  characters (`'`), including a `'` character only if it is
         |  backslash-escaped, or
         |
-        |- a sequence of zero or more characte
-    """.trimMargin())
-    append("""
-        |rs between matching parentheses
+        |- a sequence of zero or more characters between matching parentheses
         |  (`(...)`), including a `(` or `)` character only if it is
         |  backslash-escaped.
         |
@@ -7826,14 +7829,14 @@ internal fun corpus5(): String = buildString(205785) {
         |```````````````````````````````` example
         |[link](<foo(and(bar)>)
         |.
+        |
+    """.trimMargin())
+    append("""
         |<p><a href="foo(and(bar)">link</a></p>
         |````````````````````````````````
         |
         |
-        |Parentheses and other symbols can also be escaped, a
-    """.trimMargin())
-    append("""
-        |s usual
+        |Parentheses and other symbols can also be escaped, as usual
         |in Markdown:
         |
         |```````````````````````````````` example
@@ -7960,15 +7963,15 @@ internal fun corpus5(): String = buildString(205785) {
         |with `"` and end with `)`.  `Markdown.pl` 1.0.1 even allows
         |titles with no closing quotation mark, though 1.0.2b8 does not.
         |It seems preferable to adopt a simple, rational rule that works
-        |the same way in inline links and link reference definitions.)
+        |the same way in inline links and link${' '}
+    """.trimMargin())
+    append("""
+        |reference definitions.)
         |
         |Spaces, tabs, and up to one line ending is allowed around the destination and
         |title:
         |
-        |```````````````
-    """.trimMargin())
-    append("""
-        |````````````````` example
+        |```````````````````````````````` example
         |[link](   /uri
         |  "title"  )
         |.
@@ -8126,12 +8129,12 @@ internal fun corpus5(): String = buildString(205785) {
         |
         |One label [matches](@)
         |another just in case their normalized forms are equal.  To normalize a
-        |label, strip off the opening and closing brackets,
-        |perform the *Unicode case fold*, strip leading and trailing
-        |spaces, tabs, and line endings, and collapse con
+        |label, strip off the opening and${' '}
     """.trimMargin())
     append("""
-        |secutive internal
+        |closing brackets,
+        |perform the *Unicode case fold*, strip leading and trailing
+        |spaces, tabs, and line endings, and collapse consecutive internal
         |spaces, tabs, and line endings to a single space.  If there are multiple
         |matching reference link definitions, the one that comes first in the
         |document is used.  (It is desirable in such cases to emit a warning.)
@@ -8322,15 +8325,15 @@ internal fun corpus5(): String = buildString(205785) {
         |[bar]: /url "title"
         |.
         |<p>[foo]
-        |<a href="/url" title="title">bar</a></p>
+        |<a href="/url" title="title">ba
+    """.trimMargin())
+    append("""
+        |r</a></p>
         |````````````````````````````````
         |
         |
         |This is a departure from John Gruber's original Markdown syntax
-        |description, whic
-    """.trimMargin())
-    append("""
-        |h explicitly allows whitespace between the link
+        |description, which explicitly allows whitespace between the link
         |text and the link label.  It brings reference links in line with
         |[inline links], which (according to both original Markdown and
         |this spec) cannot have whitespace after the link text.  More
@@ -8517,12 +8520,12 @@ internal fun corpus5(): String = buildString(205785) {
         |
         |
         |A [shortcut reference link](@)
-        |consists of a [link label] that [matches] a
-        |[link reference definition] elsewhere in the
-        |document and is not followed by `[]` or a link label.
-        |
+        |consists of a [li
     """.trimMargin())
     append("""
+        |nk label] that [matches] a
+        |[link reference definition] elsewhere in the
+        |document and is not followed by `[]` or a link label.
         |The contents of the link label are parsed as inlines,
         |which are used as the link's text.  The link's URI and title
         |are provided by the matching link reference definition.
@@ -8711,17 +8714,17 @@ internal fun corpus5(): String = buildString(205785) {
         |
         |[foo *bar*]: train.jpg "train & tracks"
         |.
-        |<p><img src="train.jpg" alt="foo bar" title="train &amp; tracks" /></p>
+        |<p><img src="train.jpg" alt="foo bar" title="train &amp; tracks"${' '}
+    """.trimMargin())
+    append("""
+        |/></p>
         |````````````````````````````````
         |
         |
         |```````````````````````````````` example
         |![foo ![bar](/url)](/url2)
         |.
-        |<p><img src="/
-    """.trimMargin())
-    append("""
-        |url2" alt="foo bar" /></p>
+        |<p><img src="/url2" alt="foo bar" /></p>
         |````````````````````````````````
         |
         |
@@ -8917,13 +8920,13 @@ internal fun corpus5(): String = buildString(205785) {
         |````````````````````````````````
         |
         |
-        |## Autolinks
-        |
-        |[Autolink](@)s are absolute URIs and email addresses inside
-        |`<` and `>`. They are parsed as links, with the URL or emai
+        |## Auto
     """.trimMargin())
     append("""
-        |l address
+        |links
+        |
+        |[Autolink](@)s are absolute URIs and email addresses inside
+        |`<` and `>`. They are parsed as links, with the URL or email address
         |as the link label.
         |
         |A [URI autolink](@) consists of `<`, followed by an
@@ -9065,7 +9068,10 @@ internal fun corpus5(): String = buildString(205785) {
         |
         |These are not autolinks:
         |
-        |```````````````````````````````` example
+        |`````````````````````````
+    """.trimMargin())
+    append("""
+        |``````` example
         |<>
         |.
         |<p>&lt;&gt;</p>
@@ -9073,10 +9079,7 @@ internal fun corpus5(): String = buildString(205785) {
         |
         |
         |```````````````````````````````` example
-        |< https://foo
-    """.trimMargin())
-    append("""
-        |.bar >
+        |< https://foo.bar >
         |.
         |<p>&lt; https://foo.bar &gt;</p>
         |````````````````````````````````
@@ -9224,16 +9227,16 @@ internal fun corpus5(): String = buildString(205785) {
         |Custom tag names can be used:
         |
         |```````````````````````````````` example
-        |Foo <responsive-image src="foo.jpg" />
+        |Foo <res
+    """.trimMargin())
+    append("""
+        |ponsive-image src="foo.jpg" />
         |.
         |<p>Foo <responsive-image src="foo.jpg" /></p>
         |````````````````````````````````
         |
         |
-        |Illegal tag${' '}
-    """.trimMargin())
-    append("""
-        |names, not parsed as HTML:
+        |Illegal tag names, not parsed as HTML:
         |
         |```````````````````````````````` example
         |<33> <__>
@@ -9451,7 +9454,10 @@ internal fun corpus5(): String = buildString(205785) {
         |Hard line breaks can occur inside emphasis, links, and other constructs
         |that allow inline content:
         |
-        |```````````````````````````````` example
+        |```````````````````````````````` exam
+    """.trimMargin())
+    append("""
+        |ple
         |*foo ${' '}
         |bar*
         |.
@@ -9461,10 +9467,7 @@ internal fun corpus5(): String = buildString(205785) {
         |
         |
         |```````````````````````````````` example
-        |*f
-    """.trimMargin())
-    append("""
-        |oo\
+        |*foo\
         |bar*
         |.
         |<p><em>foo<br />
@@ -9641,14 +9644,14 @@ internal fun corpus5(): String = buildString(205785) {
         |  -> block_quote
         |       paragraph
         |         "Lorem ipsum dolor\nsit amet."
-        |    -> list (type=bullet tight=true bullet_char=-)
+        |    -> list (t
+    """.trimMargin())
+    append("""
+        |ype=bullet tight=true bullet_char=-)
         |         list_item
         |           paragraph
         |             "Qui *quodsi iracundia*"
-        |      -> li
-    """.trimMargin())
-    append("""
-        |st_item
+        |      -> list_item
         |        -> paragraph
         |             "aliquando id"
         |```
@@ -9789,7 +9792,10 @@ internal fun corpus5(): String = buildString(205785) {
         |    -> list (type=bullet tight=true bullet_char=-)
         |         list_item
         |           paragraph
-        |             "Qui *quodsi iracundia*"
+        |             "Qui *quodsi
+    """.trimMargin())
+    append("""
+        | iracundia*"
         |      -> list_item
         |        -> paragraph
         |             "aliquando id"
@@ -9797,10 +9803,7 @@ internal fun corpus5(): String = buildString(205785) {
         |
         |## Phase 2: inline structure
         |
-        |Once all o
-    """.trimMargin())
-    append("""
-        |f the input has been parsed, all open blocks are closed.
+        |Once all of the input has been parsed, all open blocks are closed.
         |
         |We then "walk the tree," visiting every node, and parse raw
         |string contents of paragraphs and headings as inlines.  At this
@@ -9912,13 +9915,13 @@ internal fun corpus5(): String = buildString(205785) {
         |- Move `current_position` forward in the delimiter stack (if needed)
         |  until we find the first potential closer with delimiter `*` or `_`.
         |  (This will be the potential closer closest
-        |  to the beginning of the input -- the first one in parse order.)
+        |  to the beginning of the input -- the first one in parse ord
+    """.trimMargin())
+    append("""
+        |er.)
         |
         |- Now, look back in the stack (staying above `stack_bottom` and
         |  the `openers_bottom` for this delimiter type) for the
-        |
-    """.trimMargin())
-    append("""
         |  first valid potential opener, where being "valid" requires that:
         |
         |  + the token is a potential opener; and

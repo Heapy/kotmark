@@ -154,6 +154,20 @@ class TablesTest {
     }
 
     @Test
+    fun blocksInterruptTablesAndIndentedRowsStayInTheTable() {
+        val header = "| Header |\n| --- |\n"
+        val table = tableHtml("<th>Header</th>\n")
+        assertEquals(table + "<ul>\n<li>| b |</li>\n</ul>\n", render(header + "- | b |"))
+        assertEquals(table + "<h1>heading | x</h1>\n", render(header + "# heading | x"))
+        assertEquals(tableHtml("<th>Header</th>\n", "<td>a</td>\n"), render(header + "    | a |"))
+    }
+
+    @Test
+    fun trailingWhitespaceAfterHeaderPipeDoesNotAddACell() {
+        assertEquals(render("A | B |\n--- | ---\n1 | 2"), render("A | B | \t\n--- | ---\n1 | 2"))
+    }
+
+    @Test
     fun danglingPipeEndsTable() {
         assertEquals(
             tableHtml(

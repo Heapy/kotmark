@@ -27,7 +27,7 @@ adaptations, test coverage and known GFM differences are documented in
 [autolink/README.md](autolink/README.md).
 
 Changes after the commonmark-java base revision have been reviewed through
-[088be69a2a77f34c855a9f86ee1f126fba197de9](https://github.com/commonmark/commonmark-java/commit/088be69a2a77f34c855a9f86ee1f126fba197de9).
+[fd2b643e689da66cfb36e77e7ccfd7f437c1d676](https://github.com/commonmark/commonmark-java/commit/fd2b643e689da66cfb36e77e7ccfd7f437c1d676).
 Selected changes are adapted on top of that base; their source commits are
 recorded in Git commit messages. This review checkpoint does not advance the
 pinned test corpora or imply a full release update.
@@ -95,7 +95,7 @@ and is not a dependency of the production parsing and rendering libraries.
 | `commonmark-java/cmark-regression.txt` | commonmark-java `commonmark-test-util/src/main/resources/cmark-regression.txt` | 15 | BSD-2-Clause, John MacFarlane |
 | `commonmark-java/commonmark.js-regression.txt` | commonmark-java `commonmark-test-util/src/main/resources/commonmark.js-regression.txt` | 20 | BSD-2-Clause, John MacFarlane |
 | `commonmark-java/alerts-spec.txt` | commonmark-java `commonmark-ext-gfm-alerts/src/test/resources/alerts-spec.txt` | 33 | BSD-2-Clause, Robin Stocker |
-| `commonmark-spec/spec.txt` | [commonmark-spec 3da939428d80f146f270cd1765e4ba462e96bb1b](https://github.com/commonmark/commonmark-spec/tree/3da939428d80f146f270cd1765e4ba462e96bb1b), root `spec.txt` | 655 | CC-BY-SA-4.0 |
+| `commonmark-spec/spec.txt` | [commonmark-spec 8a5f7646e9f67c3004f023d262b3e6b596afc2ed](https://github.com/commonmark/commonmark-spec/tree/8a5f7646e9f67c3004f023d262b3e6b596afc2ed), root `spec.txt` | 655 | CC-BY-SA-4.0 |
 
 CommonMark specification text is by **John MacFarlane**, with the upstream notice
 **Copyright (C) 2014-16 John MacFarlane**. The **GitHub Flavored Markdown Spec**

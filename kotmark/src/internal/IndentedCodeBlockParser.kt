@@ -54,7 +54,8 @@ class IndentedCodeBlockParser : AbstractBlockParser() {
             if (
                 state.indent >= Parsing.CODE_BLOCK_INDENT &&
                 !state.isBlank &&
-                state.activeBlockParser.block !is Paragraph
+                state.activeBlockParser.block !is Paragraph &&
+                !state.activeBlockParser.canHaveLazyContinuationLines()
             ) {
                 BlockStart.of(IndentedCodeBlockParser())
                     .atColumn(state.column + Parsing.CODE_BLOCK_INDENT)

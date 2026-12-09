@@ -253,6 +253,12 @@ class MarkdownRendererTest {
     @Test
     fun htmlAndBreaksRoundTrip() {
         assertRoundTrips(
+            "foo  \n\\\nbar\n",
+            "\\\nfoo\n",
+            "- foo  \n  \\\n  bar\n",
+            "x&#13;y\n",
+            "[link](</url&#13;> \"test&#13;\")\n",
+            "![alt](</url&#13;> \"test&#13;\")\n",
             "<del>*foo*</del>\n",
             "foo  \nbar\n",
             "foo\nbar\n",

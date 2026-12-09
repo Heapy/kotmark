@@ -1,5 +1,7 @@
 package io.heapy.kotmark.test
 
+import io.heapy.kotmark.node.SourceSpan
+import io.heapy.kotmark.parser.IncludeSourceSpans
 import io.heapy.kotmark.parser.parser
 import io.heapy.kotmark.renderer.html.htmlRenderer
 import io.heapy.kotmark.testfixtures.example.ExampleReader
@@ -28,12 +30,19 @@ class SpecCoreTest {
     }
 
     @Test
+    fun onlyTheInitialByteOrderMarkIsIgnored() {
+        val parser = parser { includeSourceSpans = IncludeSourceSpans.BLOCKS_AND_INLINES }
+        val doc = parser.parse("\uFEFF# Hi\r\n\uFEFFthere")
+        assertEquals("<h1>Hi</h1>\n<p>\uFEFFthere</p>\n", htmlRenderer().render(doc))
+        assertEquals(SourceSpan.of(0, 1, 1, 4), doc.firstChild!!.getSourceSpans().single())
+    }
+
+    @Test
     fun upstreamRegressionFixtures() {
         val overrides =
             mapOf(
                 "[XSS](javascript&amp;colon;alert%28&#039;XSS&#039;%29)\n" to
                     """<p><a href="javascript&amp;colon;alert%28'XSS'%29">XSS</a></p>""" + "\n",
-                "\uFEFF# Hi\n" to "<p>\uFEFF# Hi</p>\n",
             )
         assertSpec(
             "commonmark-java/cmark-regression.txt",
