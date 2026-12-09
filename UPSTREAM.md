@@ -49,8 +49,8 @@ hashes are recorded in [ktc-plugins.lock.yaml](ktc-plugins.lock.yaml):
 | Plugin | Release | Source commit | License |
 | --- | --- | --- | --- |
 | [BCV](https://github.com/Heapy/ktc-bcv) | v0.3.2 | `061d5172979eb6ea956a8e5025c14d9f5c54e076` | Apache-2.0 |
-| [Benchmark](https://github.com/Heapy/ktc-benchmark) | v0.2.0 | `fa74408c67510effb6e47038ea0a3ec18307f728` | Apache-2.0; upstream generator attribution in NOTICE |
-| [Dokka](https://github.com/Heapy/ktc-dokka) | v0.5.1 | `89772bbb953e835cf51b6b4964417d83038eb5d5` | Apache-2.0 |
+| [Benchmark](https://github.com/Heapy/ktc-benchmark) | v0.3.0 | `bff24f326edb8b270d360118f0e80fc5de78fd24` | Apache-2.0; upstream generator attribution in NOTICE |
+| [Dokka](https://github.com/Heapy/ktc-dokka) | v0.6.0 | `f6a759e56e387f010e615541803221663201bc05` | Apache-2.0 |
 | [Kover](https://github.com/Heapy/ktc-kover) | v0.2.1 | `39305c2b699f6980776dd2dbc554e4b2648d170a` | Apache-2.0 |
 
 `./ktc-plugins sync` restores the locked sources and license/notice files under

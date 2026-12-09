@@ -70,13 +70,13 @@ plugins:
         executable: false
   'benchmark':
     repository: 'Heapy/ktc-benchmark'
-    declarationSha256: 'b7e3a2e37162816d1cc5fecbf08bd87c53eaceea63d070457b4818e8b430d93f'
-    commit: 'fa74408c67510effb6e47038ea0a3ec18307f728'
+    declarationSha256: 'e06ef97db2f400de920d8cde3182f6615d4895a130ee3997afced6fdbcd1e3b5'
+    commit: 'bff24f326edb8b270d360118f0e80fc5de78fd24'
     sourcePath: 'plugins/benchmark'
     destination: 'plugins/benchmark'
     mode: 'downloaded'
     pluginId: 'benchmark'
-    treeSha256: 'c4da7db3fa01449d20927eb741e2537b4cd5d8d10537a192bdae4aeb45d7194f'
+    treeSha256: '92502b7bff36d00a0e236aa121b435c6e49af0d3846f5157c481a65c3b42fa72'
     producer:
       path: ktc-plugin.yaml
       sha256: '1482ab2ee3b8dc334ac9ca62a26f416c20c0356dbfce14ab0d7855b6c3e6de2e'
@@ -107,7 +107,7 @@ plugins:
         sha256: '4f9bb92abe57d7b991c793fd8814e02f44a38c878cc63b3a082e36f688f84223'
         executable: false
       'src/BenchmarkTask.kt':
-        sha256: '590d8f1d4e3581e8eb7ac8129715e63c8e5f1a702f501711cc26813a5a051c7f'
+        sha256: 'bf6583e22c7423ea3e48b721e7864d4b6c1a252342898187ee6c205f7b4f5398'
         executable: false
       'src/Configuration.kt':
         sha256: 'aac8e8bf80ea8b79b9ba4204c5fd3aac6371642a01b9c133a38ca87ecde61a17'
@@ -141,13 +141,13 @@ plugins:
         executable: false
   'dokka':
     repository: 'Heapy/ktc-dokka'
-    declarationSha256: 'a919ad2646d56c17a5ede30d5a3e2368eeee29c8bfdde4fb194b42cba8b6b414'
-    commit: '89772bbb953e835cf51b6b4964417d83038eb5d5'
+    declarationSha256: '509f87384ee39134b8eb65c9e247849cfee6bb402ef588fbf8e481583c71def4'
+    commit: 'f6a759e56e387f010e615541803221663201bc05'
     sourcePath: 'plugins/dokka'
     destination: 'plugins/dokka'
     mode: 'downloaded'
     pluginId: 'dokka'
-    treeSha256: 'b77bd668601ec30d1c23429da03f2c284159ec4b98a525f0af99cacde177f14d'
+    treeSha256: '7e4c05573822bb240c2be9d758facacae77cf1a31e57682ef40ad747e3f4f806'
     producer:
       path: ktc-plugin.yaml
       sha256: '87bbdde4690b83d34fdc2a187cb1c5c27377f74349eb0d9097fc4cef183c4952'
@@ -175,10 +175,10 @@ plugins:
         sha256: 'cc0a4adedf86ae2849072668ee1225f08f4d88c389503bca666f68214c71f6e2'
         executable: false
       'src/SourceSets.kt':
-        sha256: '859fb4747684e4a819234bbf6e446c6409e91c7fd4c15d82d58d4f3671dd7ad2'
+        sha256: '07fc21f944c02eb6ea9ece455acf21b2156ee5c02c8bb6ab9a7118f68280f9f3'
         executable: false
       'src/ToolchainModel.kt':
-        sha256: '3e859b78d445f33b8c3e4e9bc9bb125b5db55ffb483ff7ead256d059b83a1330'
+        sha256: 'c45f770dc92f4234967668308a946ea60add250a99b7257e06beb38ca93e3119'
         executable: false
       'test/JavadocJarTest.kt':
         sha256: '0cbcb99f9935075b0bd4effdcb0e63c3ac4e04dd8711f77f85f874135ffeabf9'
