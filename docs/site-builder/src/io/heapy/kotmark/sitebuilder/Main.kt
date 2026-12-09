@@ -108,7 +108,7 @@ fun main(args: Array<String>) {
 
 internal fun buildSite(repository: Path, output: Path) {
     val pagesRoot = repository.resolve("docs/pages").normalize()
-    val manifest = Yaml.default.decodeFromString<SiteManifest>(pagesRoot.resolve("site.yml").readText())
+    val manifest = Yaml.decodeFromString<SiteManifest>(pagesRoot.resolve("site.yml").readText())
     val pagePaths = manifest.pages.map { relative ->
         val source = pagesRoot.resolve(relative).normalize()
         require(source.startsWith(pagesRoot) && source.isRegularFile()) { "Missing or unsafe page source: $relative" }
@@ -149,7 +149,7 @@ private fun readMarkdownPage(source: String, path: Path): MarkdownPage {
     require(source.startsWith("---\n")) { "$path must start with YAML front matter" }
     val closing = source.indexOf("\n---\n", startIndex = 4)
     require(closing >= 0) { "$path has no closing YAML front matter delimiter" }
-    val metadata = Yaml.default.decodeFromString<PageFrontMatter>(source.substring(4, closing))
+    val metadata = Yaml.decodeFromString<PageFrontMatter>(source.substring(4, closing))
     return MarkdownPage(metadata, source.substring(closing + 5))
 }
 

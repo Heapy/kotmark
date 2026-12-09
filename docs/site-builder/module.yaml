@@ -7,15 +7,17 @@ description: Builds the kotmark documentation site from Markdown sources.
 
 settings:
   kotlin:
-    serialization: enabled
+    serialization:
+      enabled: true
+      version: 1.13.0
 
 dependencies:
   - //docs/examples
   - //kotmark
   - //kotmark-ext-gfm-tables
   - //kotmark-ext-math
-  - io.heapy.kotaml:kotaml:0.112.0
+  - io.heapy.kotaml:kotaml:0.114.0
 
 test-dependencies:
   - $kotlin.test
-  - org.jsoup:jsoup:1.23.2
+  - org.jsoup:jsoup:1.24.1

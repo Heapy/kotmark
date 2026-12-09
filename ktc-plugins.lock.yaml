@@ -2,13 +2,13 @@ schemaVersion: 1
 plugins:
   'bcv':
     repository: 'Heapy/ktc-bcv'
-    declarationSha256: 'b3736280221d99e798b32c0eaa273a1a31897bee8fafada57444951084540aa7'
-    commit: 'ab70ded53eecbfa022f6825b4111bcd654ab0a42'
+    declarationSha256: 'ccdc876619477a4019c78e8c86a5f905bd80c055ab3d0c5cc25572fc26fa00ad'
+    commit: '061d5172979eb6ea956a8e5025c14d9f5c54e076'
     sourcePath: 'plugins/bcv'
     destination: 'plugins/bcv'
     mode: 'downloaded'
     pluginId: 'bcv'
-    treeSha256: '33cd3a06396c9d41fd73b1043006f8f3f84484f3a1dbfd706d0b4dc6fa9cc904'
+    treeSha256: '9ab6640c76d214a63f795c765bf9a0e8cce82c54ac16ec35808338ef59da44dc'
     producer:
       path: ktc-plugin.yaml
       sha256: '9d8c0cb70d7e6b7bae923e9ec85b39422ad726e571aacfa1a654d7931c7e0a5b'
@@ -18,7 +18,7 @@ plugins:
         sha256: 'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'
         executable: false
       'module.yaml':
-        sha256: '106eb372a1d4c0a00b0be4457057ca854e1faf7be46b5aae792675a965c48084'
+        sha256: 'b5a6b56f93aca227ed896cf5fc5fd5f0dba9fd894663b70cc798d3b1a3fca64b'
         executable: false
       'plugin.yaml':
         sha256: '2a65b18f388641a9ca8b72920451e58991b21b8d8e348a0e9d337ca3242352c1'
@@ -27,7 +27,7 @@ plugins:
         sha256: 'ac8928097e3c5463f19366b7d05e83d1992db8ed1949127fe505f2e94db3e125'
         executable: false
       'src/AbiWorker.kt':
-        sha256: 'db382a9b8c81bea0788b713aa74e83a59241bffd2ed640e4f41423f9f3801cc3'
+        sha256: 'a52dc91925af54fe74ce02d804017cedb4b9773385a0a3ac96db3cb89b1fb41c'
         executable: false
       'src/ApiTasks.kt':
         sha256: '5a39bb5173bcd87fb8ea14c9396f6c310fdc3d102c031e76707614677ee3f1a1'
@@ -70,13 +70,13 @@ plugins:
         executable: false
   'benchmark':
     repository: 'Heapy/ktc-benchmark'
-    declarationSha256: '2e0df41ff7ff8a2a5c9432fe47638351fa37749093f5344dfd61e0c6c8409c46'
-    commit: '83c9aab643c2780f0e8868e694bb63e0b069b9f5'
+    declarationSha256: 'b7e3a2e37162816d1cc5fecbf08bd87c53eaceea63d070457b4818e8b430d93f'
+    commit: 'fa74408c67510effb6e47038ea0a3ec18307f728'
     sourcePath: 'plugins/benchmark'
     destination: 'plugins/benchmark'
     mode: 'downloaded'
     pluginId: 'benchmark'
-    treeSha256: '3b30af8e54294978e020114faaa141722041f841be7f4e91245683b42b322f85'
+    treeSha256: 'c4da7db3fa01449d20927eb741e2537b4cd5d8d10537a192bdae4aeb45d7194f'
     producer:
       path: ktc-plugin.yaml
       sha256: '1482ab2ee3b8dc334ac9ca62a26f416c20c0356dbfce14ab0d7855b6c3e6de2e'
@@ -89,10 +89,10 @@ plugins:
         sha256: '427f9544aebfb7c8c1daa910dc5778e0c1b2891ecd01f781a1d9a98686e0f948'
         executable: false
       'benchmark.module-template.yaml':
-        sha256: 'e7a889a8d32ee3867ed44493cc3bd9897081cadedacc47bc02ed01cb880e78d9'
+        sha256: '11e102d73f30d7164b9c7eae3ef8f1615dbb0fbb73b1ce1568f60f50b72e6214'
         executable: false
       'module.yaml':
-        sha256: '4c24a820ec5f9ddc269286d57865836311304fc457e4fc427bef3664fafab18c'
+        sha256: 'd63d745373f3ea3f5968d98feadb6985d89e37125f462fb5bfb717192c74d9ec'
         executable: false
       'plugin.yaml':
         sha256: '2829de70ffaaf9ba125154453f0db9432dd08596794b68b5639c9db5593df45a'
@@ -141,13 +141,13 @@ plugins:
         executable: false
   'dokka':
     repository: 'Heapy/ktc-dokka'
-    declarationSha256: '64e2d046d5a123eac307d00b2b9413a46b31e8bead178094d4c41520b0fc14f8'
-    commit: 'aecba6297d2d00af87ec64486d9a57e3d54f7483'
+    declarationSha256: 'a919ad2646d56c17a5ede30d5a3e2368eeee29c8bfdde4fb194b42cba8b6b414'
+    commit: '89772bbb953e835cf51b6b4964417d83038eb5d5'
     sourcePath: 'plugins/dokka'
     destination: 'plugins/dokka'
     mode: 'downloaded'
     pluginId: 'dokka'
-    treeSha256: '419b3e86e6d4485517535d5f9e79ecccb330e47673c5c9963310ea026804d16f'
+    treeSha256: 'b77bd668601ec30d1c23429da03f2c284159ec4b98a525f0af99cacde177f14d'
     producer:
       path: ktc-plugin.yaml
       sha256: '87bbdde4690b83d34fdc2a187cb1c5c27377f74349eb0d9097fc4cef183c4952'
@@ -160,7 +160,7 @@ plugins:
         sha256: 'e7411dd084a84623a320fe84aed7f2688bb2d63d6d61fa43e5a8850d981d0b1f'
         executable: false
       'plugin.yaml':
-        sha256: 'f14cea45176383fb1db33deaa08c23fbe136f1abaef4de56b7d5ddee42f1e817'
+        sha256: 'e2d4cb0ccff972f6aa2857314a54c66b7ebd92c608bbfb55aae62f8a0b2a8274'
         executable: false
       'src/DokkaSettings.kt':
         sha256: '85b84c366c334f1f9b9a5b5fa070f02af05bc609fecc4c69009d4ba5eacb6ee1'

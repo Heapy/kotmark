@@ -24,7 +24,7 @@ settings:
 plugins:
   bcv:
     enabled: true
-    # These targets are not supported by BCV 0.2.1; their tests/builds remain in CI.
+    # BCV cannot read these targets. CI still builds or tests them.
     excludedTargets: [android, watchosDeviceArm64]
   dokka:
     enabled: true

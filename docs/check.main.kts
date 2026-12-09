@@ -1,5 +1,5 @@
 #!/usr/bin/env kotlinr
-@file:DependsOn("org.jsoup:jsoup:1.23.2")
+@file:DependsOn("org.jsoup:jsoup:1.24.1")
 
 import java.net.URI
 import java.nio.file.Files

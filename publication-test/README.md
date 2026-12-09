@@ -4,8 +4,8 @@ These consumers test the real `kotmark-renderer-kotlinx-html` publication. They
 are intentionally outside the root project's modules: every Kotmark dependency
 must resolve from Maven artifacts, never from a sibling project module.
 
-Run from the repository root with Kotlin 2.4.21 (`kotlinr`), JDK 25 and the usual
-Kotlin Toolchain platform tooling (Node.js 24 for JS/WASI, provisioned Chromium
+Run from the repository root with Kotlin 2.5.0 (`kotlinr`), JDK 25 and the usual
+Kotlin Toolchain platform tooling (Node.js 26 for JS/WASI, provisioned Chromium
 for Wasm-JS, Xcode for macOS). The runner uses only the Kotlin/JDK standard libraries:
 
 ```shell

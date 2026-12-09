@@ -15,6 +15,12 @@ releases, and `ktc-plugins.lock.yaml` pins their exact source commits and hashes
 Plugins use **downloaded** mode: their sources and licenses are restored under
 ignored `plugins/` directories, never vendored. CI restores and verifies the same lock.
 
+The benchmark runner and Dokka's compilation model reader require the KTC 0.13.0
+wrapper. Check both plugins' supported toolchain versions before upgrading it.
+The project compiler stays on 2.4.21 because this wrapper shares JVM classpath
+snapshots between modules. The 2.4 compiler used for plugin tests cannot read
+snapshots written by 2.5. The standalone CI script runner uses 2.5.0.
+
 Run the complete JVM suite with `./kotlin test --platform jvm`.
 
 ## Published consumer integration
@@ -162,7 +168,7 @@ Run Native tests on the host platform (`linuxX64` on Linux or `macosArm64` on Ap
 ./kotlin test --platform macosArm64
 ```
 
-Run the common tests on JavaScript with Node.js 24 (the version used in CI):
+Run the common tests on JavaScript with Node.js 26 (the version used in CI):
 
 ```shell
 node scripts/test-js.mjs
@@ -171,7 +177,7 @@ node scripts/test-js.mjs
 The Node runner links the test modules through the wrapper, then runs their `kotlin.test` suites.
 
 Run Wasm-JS tests in the browser provisioned by Kotlin Toolchain, or Wasm-WASI tests
-with Node.js 24:
+with Node.js 26:
 
 ```shell
 ./kotlin test --platform wasmJs
@@ -221,7 +227,7 @@ by temporarily setting `plugins.bcv.includeCrossTargets: true` in the library
 template before `api-dump`. This compiles each target's KLib. Remove the override
 afterwards so routine checks select the host's targets again.
 
-**Coverage:** on macOS or Linux, with JDK 25 and Kotlin 2.4.21+ providing `kotlinr` on PATH, run:
+**Coverage:** on macOS or Linux, with JDK 25 and Kotlin 2.5.0+ providing `kotlinr` on PATH, run:
 
 ```shell
 kotlinr plugins/kover/coverage.main.kts
@@ -276,7 +282,7 @@ Input preparation is outside measurement. Run a smoke check or actual measuremen
 
 Other runners are `benchmark-macos`, `benchmark-linux`, `benchmark-windows`,
 `benchmark-js`, `benchmark-wasm-js`, and `benchmark-wasm-wasi`. Native runners need
-matching hosts; web runners need Node.js 24. The benchmark library uses JDK 25 to
+matching hosts; web runners need Node.js 26. The benchmark library uses JDK 25 to
 load the plugin's KSP processor, while JVM benchmark execution remains on JDK 17.
 Results and run metadata are under
 `build/tasks/_<runner>_benchmark@benchmark/` (or `benchmarkSmoke@benchmark`). Copy
@@ -296,9 +302,9 @@ All declared targets are covered by the matrix:
 | `linuxArm64` | Ubuntu x64 build → Ubuntu ARM64 execution | Native tests |
 | `mingwX64` | Windows x64 | Native tests |
 | `macosArm64`, `iosSimulatorArm64` | macOS ARM64 | Native and iOS simulator tests |
-| `js` | Ubuntu x64, Node.js 24 | Custom JS runner |
+| `js` | Ubuntu x64, Node.js 26 | Custom JS runner |
 | `wasmJs` | Ubuntu x64 | KTC Chromium runner |
-| `wasmWasi` | Ubuntu x64, Node.js 24 | Custom WASI runner |
+| `wasmWasi` | Ubuntu x64, Node.js 26 | Custom WASI runner |
 | `tvosSimulatorArm64`, `watchosSimulatorArm64` | macOS ARM64 | Custom simulator runner |
 | `iosArm64`, `tvosArm64`, `watchosArm64`, `watchosDeviceArm64` | macOS ARM64 | Compilation only; execution requires devices |
 
