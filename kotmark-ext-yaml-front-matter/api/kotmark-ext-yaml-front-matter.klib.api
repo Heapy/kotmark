@@ -5,7 +5,7 @@
 // - Show manifest properties: true
 // - Show declarations: true
 
-// Library unique name: <kotmark-ext-yaml-front-matter>
+// Library unique name: <io.heapy.kotmark:kotmark-ext-yaml-front-matter>
 abstract interface io.heapy.kotmark.ext.front.matter.parser/FrontMatterParser { // io.heapy.kotmark.ext.front.matter.parser/FrontMatterParser|null[0]
     abstract fun onEndingSeparator(io.heapy.kotmark.ext.front.matter/YamlFrontMatterBlock, io.heapy.kotmark.parser/SourceLine): io.heapy.kotmark.ext.front.matter.parser/FrontMatterParser.SeparatorRole // io.heapy.kotmark.ext.front.matter.parser/FrontMatterParser.onEndingSeparator|onEndingSeparator(io.heapy.kotmark.ext.front.matter.YamlFrontMatterBlock;io.heapy.kotmark.parser.SourceLine){}[0]
     abstract fun onNextLine(io.heapy.kotmark.ext.front.matter/YamlFrontMatterBlock, io.heapy.kotmark.parser/SourceLine) // io.heapy.kotmark.ext.front.matter.parser/FrontMatterParser.onNextLine|onNextLine(io.heapy.kotmark.ext.front.matter.YamlFrontMatterBlock;io.heapy.kotmark.parser.SourceLine){}[0]

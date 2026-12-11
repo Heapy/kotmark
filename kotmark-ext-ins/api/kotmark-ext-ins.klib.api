@@ -5,7 +5,7 @@
 // - Show manifest properties: true
 // - Show declarations: true
 
-// Library unique name: <kotmark-ext-ins>
+// Library unique name: <io.heapy.kotmark:kotmark-ext-ins>
 abstract class io.heapy.kotmark.ext.ins.internal/InsNodeRenderer : io.heapy.kotmark.renderer/NodeRenderer { // io.heapy.kotmark.ext.ins.internal/InsNodeRenderer|null[0]
     constructor <init>() // io.heapy.kotmark.ext.ins.internal/InsNodeRenderer.<init>|<init>(){}[0]
 

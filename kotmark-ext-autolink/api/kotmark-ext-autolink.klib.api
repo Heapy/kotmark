@@ -5,7 +5,7 @@
 // - Show manifest properties: true
 // - Show declarations: true
 
-// Library unique name: <kotmark-ext-autolink>
+// Library unique name: <io.heapy.kotmark:kotmark-ext-autolink>
 final enum class io.heapy.kotmark.ext.autolink/AutolinkType : kotlin/Enum<io.heapy.kotmark.ext.autolink/AutolinkType> { // io.heapy.kotmark.ext.autolink/AutolinkType|null[0]
     enum entry EMAIL // io.heapy.kotmark.ext.autolink/AutolinkType.EMAIL|null[0]
     enum entry URL // io.heapy.kotmark.ext.autolink/AutolinkType.URL|null[0]

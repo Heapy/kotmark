@@ -15,11 +15,9 @@ releases, and `ktc-plugins.lock.yaml` pins their exact source commits and hashes
 Plugins use **downloaded** mode: their sources and licenses are restored under
 ignored `plugins/` directories, never vendored. CI restores and verifies the same lock.
 
-The benchmark runner and Dokka's compilation model reader require the KTC 0.14.1
-wrapper. Check both plugins' supported toolchain versions before upgrading it.
-The project compiler stays on 2.4.21 because this wrapper shares JVM classpath
-snapshots between modules. The 2.4 compiler used for plugin tests cannot read
-snapshots written by 2.5. The standalone CI script runner uses 2.5.0.
+The wrapper uses KTC 0.15.0. The project compiler and standalone CI script
+runner use Kotlin 2.5.0. When upgrading KTC, run the benchmark smoke test and
+generate API docs to check that both plugins can read the new build outputs.
 
 Run the complete JVM suite with `./kotlin test --platform jvm`.
 
@@ -42,7 +40,7 @@ kotlinr scripts/test-publication.main.kts
 Production libraries share Central publication settings in
 `library.module-template.yaml`: signed artifacts, sources, and POM metadata.
 Module names and descriptions supply each POM's name and description. Kotlin
-Toolchain 0.14.1 automatically adds an empty javadoc JAR; the generated Dokka site
+Toolchain 0.15.0 automatically adds an empty javadoc JAR; the generated Dokka site
 is not embedded in that archive. The `dokkaJar` command below produces a separate
 archive with the actual documentation. Connecting it to the Central bundle before
 signing and checksum generation still requires a publication integration; running

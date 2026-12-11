@@ -42,15 +42,15 @@ Its JVM compatibility tests download [jsoup 1.24.1](https://github.com/jhy/jsoup
 Neither library's sources are vendored; jsoup is test-only.
 
 Build plugins are downloaded dependencies, not vendored sources. The installer
-launchers are from [ktc-plugins v0.3.3](https://github.com/Heapy/ktc-plugins/releases/tag/v0.3.3)
+launchers are from [ktc-plugins v0.4.0](https://github.com/Heapy/ktc-plugins/releases/tag/v0.4.0)
 and contain pinned binary checksums. Plugin source commits and individual file
 hashes are recorded in [ktc-plugins.lock.yaml](ktc-plugins.lock.yaml):
 
 | Plugin | Release | Source commit | License |
 | --- | --- | --- | --- |
 | [BCV](https://github.com/Heapy/ktc-bcv) | v0.3.2 | `061d5172979eb6ea956a8e5025c14d9f5c54e076` | Apache-2.0 |
-| [Benchmark](https://github.com/Heapy/ktc-benchmark) | v0.3.0 | `bff24f326edb8b270d360118f0e80fc5de78fd24` | Apache-2.0; upstream generator attribution in NOTICE |
-| [Dokka](https://github.com/Heapy/ktc-dokka) | v0.6.0 | `f6a759e56e387f010e615541803221663201bc05` | Apache-2.0 |
+| [Benchmark](https://github.com/Heapy/ktc-benchmark) | v0.4.0 | `28ec8ad1da25943a3f8355988505d7d5739efc2a` | Apache-2.0; upstream generator attribution in NOTICE |
+| [Dokka](https://github.com/Heapy/ktc-dokka) | v0.7.0 | `24fe4ede0d2cc3ba3e011dd3dc5a19831c97c9e2` | Apache-2.0 |
 | [Kover](https://github.com/Heapy/ktc-kover) | v0.2.1 | `39305c2b699f6980776dd2dbc554e4b2648d170a` | Apache-2.0 |
 
 `./ktc-plugins sync` restores the locked sources and license/notice files under

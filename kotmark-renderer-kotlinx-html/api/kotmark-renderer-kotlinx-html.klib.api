@@ -5,7 +5,7 @@
 // - Show manifest properties: true
 // - Show declarations: true
 
-// Library unique name: <kotmark-renderer-kotlinx-html>
+// Library unique name: <io.heapy.kotmark:kotmark-renderer-kotlinx-html>
 abstract fun interface io.heapy.kotmark.renderer.kotlinxhtml/KotlinxHtmlAdapter { // io.heapy.kotmark.renderer.kotlinxhtml/KotlinxHtmlAdapter|null[0]
     abstract fun extend(io.heapy.kotmark.renderer.kotlinxhtml/KotlinxHtmlRenderer.Configuration) // io.heapy.kotmark.renderer.kotlinxhtml/KotlinxHtmlAdapter.extend|extend(io.heapy.kotmark.renderer.kotlinxhtml.KotlinxHtmlRenderer.Configuration){}[0]
 }

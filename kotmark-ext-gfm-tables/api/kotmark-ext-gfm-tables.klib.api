@@ -5,7 +5,7 @@
 // - Show manifest properties: true
 // - Show declarations: true
 
-// Library unique name: <kotmark-ext-gfm-tables>
+// Library unique name: <io.heapy.kotmark:kotmark-ext-gfm-tables>
 abstract class io.heapy.kotmark.ext.gfm.tables.internal/TableNodeRenderer : io.heapy.kotmark.renderer/NodeRenderer { // io.heapy.kotmark.ext.gfm.tables.internal/TableNodeRenderer|null[0]
     constructor <init>() // io.heapy.kotmark.ext.gfm.tables.internal/TableNodeRenderer.<init>|<init>(){}[0]
 

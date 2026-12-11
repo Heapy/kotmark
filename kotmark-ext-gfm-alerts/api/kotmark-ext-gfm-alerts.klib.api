@@ -5,7 +5,7 @@
 // - Show manifest properties: true
 // - Show declarations: true
 
-// Library unique name: <kotmark-ext-gfm-alerts>
+// Library unique name: <io.heapy.kotmark:kotmark-ext-gfm-alerts>
 abstract class io.heapy.kotmark.ext.gfm.alerts.internal/AlertNodeRenderer : io.heapy.kotmark.renderer/NodeRenderer { // io.heapy.kotmark.ext.gfm.alerts.internal/AlertNodeRenderer|null[0]
     constructor <init>() // io.heapy.kotmark.ext.gfm.alerts.internal/AlertNodeRenderer.<init>|<init>(){}[0]
 

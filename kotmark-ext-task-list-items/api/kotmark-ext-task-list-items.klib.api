@@ -5,7 +5,7 @@
 // - Show manifest properties: true
 // - Show declarations: true
 
-// Library unique name: <kotmark-ext-task-list-items>
+// Library unique name: <io.heapy.kotmark:kotmark-ext-task-list-items>
 abstract class io.heapy.kotmark.ext.task.list.items.internal/TaskListItemNodeRenderer : io.heapy.kotmark.renderer/NodeRenderer { // io.heapy.kotmark.ext.task.list.items.internal/TaskListItemNodeRenderer|null[0]
     constructor <init>() // io.heapy.kotmark.ext.task.list.items.internal/TaskListItemNodeRenderer.<init>|<init>(){}[0]
 
