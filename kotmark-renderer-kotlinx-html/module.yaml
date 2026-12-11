@@ -40,4 +40,4 @@ test-dependencies:
   - //kotmark-ext-yaml-front-matter
 
 test-dependencies@jvm:
-  - org.jsoup:jsoup:1.18.3
+  - org.jsoup:jsoup:1.24.1

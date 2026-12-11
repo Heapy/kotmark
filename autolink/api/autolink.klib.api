@@ -5,7 +5,7 @@
 // - Show manifest properties: true
 // - Show declarations: true
 
-// Library unique name: <autolink>
+// Library unique name: <io.heapy.kotmark:autolink>
 open annotation class io.heapy.kotmark.autolink/AutolinkDsl : kotlin/Annotation { // io.heapy.kotmark.autolink/AutolinkDsl|null[0]
     constructor <init>() // io.heapy.kotmark.autolink/AutolinkDsl.<init>|<init>(){}[0]
 }

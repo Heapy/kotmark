@@ -5,7 +5,7 @@
 // - Show manifest properties: true
 // - Show declarations: true
 
-// Library unique name: <kotmark-ext-github>
+// Library unique name: <io.heapy.kotmark:kotmark-ext-github>
 final object io.heapy.kotmark.ext.github/GitHubExtensions { // io.heapy.kotmark.ext.github/GitHubExtensions|null[0]
     final fun create(): kotlin.collections/List<io.heapy.kotmark/Extension> // io.heapy.kotmark.ext.github/GitHubExtensions.create|create(){}[0]
 }

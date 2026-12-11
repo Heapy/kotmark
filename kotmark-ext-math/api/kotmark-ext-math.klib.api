@@ -5,7 +5,7 @@
 // - Show manifest properties: true
 // - Show declarations: true
 
-// Library unique name: <kotmark-ext-math>
+// Library unique name: <io.heapy.kotmark:kotmark-ext-math>
 final class io.heapy.kotmark.ext.math/InlineMath : io.heapy.kotmark.node/CustomNode, io.heapy.kotmark.node/Delimited { // io.heapy.kotmark.ext.math/InlineMath|null[0]
     constructor <init>(kotlin/String = ...) // io.heapy.kotmark.ext.math/InlineMath.<init>|<init>(kotlin.String){}[0]
 

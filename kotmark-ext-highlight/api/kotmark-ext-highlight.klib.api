@@ -5,7 +5,7 @@
 // - Show manifest properties: true
 // - Show declarations: true
 
-// Library unique name: <kotmark-ext-highlight>
+// Library unique name: <io.heapy.kotmark:kotmark-ext-highlight>
 abstract class io.heapy.kotmark.ext.highlight.internal/HighlightNodeRenderer : io.heapy.kotmark.renderer/NodeRenderer { // io.heapy.kotmark.ext.highlight.internal/HighlightNodeRenderer|null[0]
     constructor <init>() // io.heapy.kotmark.ext.highlight.internal/HighlightNodeRenderer.<init>|<init>(){}[0]
 

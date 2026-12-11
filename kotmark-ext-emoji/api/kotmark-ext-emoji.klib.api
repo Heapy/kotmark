@@ -5,7 +5,7 @@
 // - Show manifest properties: true
 // - Show declarations: true
 
-// Library unique name: <kotmark-ext-emoji>
+// Library unique name: <io.heapy.kotmark:kotmark-ext-emoji>
 final class io.heapy.kotmark.ext.emoji/Emoji : io.heapy.kotmark.node/CustomNode { // io.heapy.kotmark.ext.emoji/Emoji|null[0]
     constructor <init>(kotlin/String, kotlin/String) // io.heapy.kotmark.ext.emoji/Emoji.<init>|<init>(kotlin.String;kotlin.String){}[0]
 

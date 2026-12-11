@@ -5,7 +5,7 @@
 // - Show manifest properties: true
 // - Show declarations: true
 
-// Library unique name: <kotmark-ext-toc>
+// Library unique name: <io.heapy.kotmark:kotmark-ext-toc>
 final enum class io.heapy.kotmark.ext.toc/TocPlacement : kotlin/Enum<io.heapy.kotmark.ext.toc/TocPlacement> { // io.heapy.kotmark.ext.toc/TocPlacement|null[0]
     enum entry APPEND_IF_MISSING // io.heapy.kotmark.ext.toc/TocPlacement.APPEND_IF_MISSING|null[0]
     enum entry MARKERS // io.heapy.kotmark.ext.toc/TocPlacement.MARKERS|null[0]

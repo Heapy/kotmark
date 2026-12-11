@@ -37,20 +37,20 @@ pinned test corpora or imply a full release update.
 The optional `kotmark-renderer-kotlinx-html` module downloads
 [kotlinx.html 0.12.0](https://github.com/Kotlin/kotlinx.html/tree/5a8158a23d26f52a67d9b375be7b306beff1b254)
 (Apache-2.0, JetBrains; tag commit `5a8158a23d26f52a67d9b375be7b306beff1b254`).
-Its JVM compatibility tests download [jsoup 1.18.3](https://github.com/jhy/jsoup/tree/7c56eb26c8cc772c5c3d0e052dc076a128173c85)
-(MIT, Jonathan Hedley; tag commit `7c56eb26c8cc772c5c3d0e052dc076a128173c85`).
+Its JVM compatibility tests download [jsoup 1.24.1](https://github.com/jhy/jsoup/tree/5e3c2843106967cba8ac1b12e6f821518fb2f5d2)
+(MIT, Jonathan Hedley; tag commit `5e3c2843106967cba8ac1b12e6f821518fb2f5d2`).
 Neither library's sources are vendored; jsoup is test-only.
 
 Build plugins are downloaded dependencies, not vendored sources. The installer
-launchers are from [ktc-plugins v0.3.1](https://github.com/Heapy/ktc-plugins/releases/tag/v0.3.1)
+launchers are from [ktc-plugins v0.4.0](https://github.com/Heapy/ktc-plugins/releases/tag/v0.4.0)
 and contain pinned binary checksums. Plugin source commits and individual file
 hashes are recorded in [ktc-plugins.lock.yaml](ktc-plugins.lock.yaml):
 
 | Plugin | Release | Source commit | License |
 | --- | --- | --- | --- |
-| [BCV](https://github.com/Heapy/ktc-bcv) | v0.3.1 | `ab70ded53eecbfa022f6825b4111bcd654ab0a42` | Apache-2.0 |
-| [Benchmark](https://github.com/Heapy/ktc-benchmark) | v0.1.2 | `83c9aab643c2780f0e8868e694bb63e0b069b9f5` | Apache-2.0; upstream generator attribution in NOTICE |
-| [Dokka](https://github.com/Heapy/ktc-dokka) | v0.5.0 | `aecba6297d2d00af87ec64486d9a57e3d54f7483` | Apache-2.0 |
+| [BCV](https://github.com/Heapy/ktc-bcv) | v0.3.2 | `061d5172979eb6ea956a8e5025c14d9f5c54e076` | Apache-2.0 |
+| [Benchmark](https://github.com/Heapy/ktc-benchmark) | v0.4.0 | `28ec8ad1da25943a3f8355988505d7d5739efc2a` | Apache-2.0; upstream generator attribution in NOTICE |
+| [Dokka](https://github.com/Heapy/ktc-dokka) | v0.7.0 | `24fe4ede0d2cc3ba3e011dd3dc5a19831c97c9e2` | Apache-2.0 |
 | [Kover](https://github.com/Heapy/ktc-kover) | v0.2.1 | `39305c2b699f6980776dd2dbc554e4b2648d170a` | Apache-2.0 |
 
 `./ktc-plugins sync` restores the locked sources and license/notice files under

@@ -5,7 +5,7 @@
 // - Show manifest properties: true
 // - Show declarations: true
 
-// Library unique name: <kotmark-ext-image-attributes>
+// Library unique name: <io.heapy.kotmark:kotmark-ext-image-attributes>
 final class io.heapy.kotmark.ext.image.attributes.internal/ImageAttributesAttributeProvider : io.heapy.kotmark.renderer.html/AttributeProvider { // io.heapy.kotmark.ext.image.attributes.internal/ImageAttributesAttributeProvider|null[0]
     final fun setAttributes(io.heapy.kotmark.node/Node, kotlin/String, kotlin.collections/MutableMap<kotlin/String, kotlin/String?>) // io.heapy.kotmark.ext.image.attributes.internal/ImageAttributesAttributeProvider.setAttributes|setAttributes(io.heapy.kotmark.node.Node;kotlin.String;kotlin.collections.MutableMap<kotlin.String,kotlin.String?>){}[0]
 

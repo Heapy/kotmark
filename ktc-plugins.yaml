@@ -3,17 +3,17 @@ plugins:
   'bcv':
     repository: 'Heapy/ktc-bcv'
     ref:
-      tag: 'v0.3.1'
+      tag: 'v0.3.2'
     mode: downloaded
   'benchmark':
     repository: 'Heapy/ktc-benchmark'
     ref:
-      tag: 'v0.1.2'
+      tag: 'v0.4.0'
     mode: downloaded
   'dokka':
     repository: 'Heapy/ktc-dokka'
     ref:
-      tag: 'v0.5.0'
+      tag: 'v0.7.0'
     mode: downloaded
   'kover':
     repository: 'Heapy/ktc-kover'

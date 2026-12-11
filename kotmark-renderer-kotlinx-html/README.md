@@ -121,7 +121,7 @@ factories, resolvers or sanitizers remains their responsibility.
 
 Core and `kotlinx.html:0.12.0` are exported dependencies. Adapter dependencies on
 syntax extensions use `compile-only`: JVM/JS consumers supply the selected
-extensions explicitly. Kotlin Toolchain 0.13 publishes those dependencies
+extensions explicitly. Kotlin Toolchain 0.15.0 publishes those dependencies
 transitively on Native, so Native consumers resolve all supported extensions.
 There is no automatic registry retaining every adapter. DCE and final release
 binary size depend on the consuming application and have not been benchmarked.
